@@ -1,5 +1,4 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Unsubscribe } from 'firebase/firestore';
 import { UsuariosService } from '../../services/usuarios.service';
@@ -8,11 +7,12 @@ import { DialogosService } from '../../services/dialogos.service';
 import { MensajesService } from '../../services/mensajes.service';
 import { ETIQUETA_ROL, Usuario } from '../../models/usuario.model';
 import { mensajeError } from '../../utils/errores';
+import { BuscarCuenta } from '../../components/buscar-cuenta/buscar-cuenta';
 
 /** Solo el superadministrador designa o retira administradores. */
 @Component({
   selector: 'app-administradores',
-  imports: [FormsModule, RouterLink],
+  imports: [RouterLink, BuscarCuenta],
   templateUrl: './administradores.page.html',
   styleUrls: ['../panel-autoridad/panel-autoridad.page.css', '../cuenta-ficha/cuenta-ficha.page.css', '../autoridades/autoridades.page.css', './administradores.page.css'],
 })
@@ -32,10 +32,10 @@ export class AdministradoresPage implements OnDestroy {
   private porNombre = (a: Usuario, b: Usuario) => a.nombreCompleto.localeCompare(b.nombreCompleto, 'es');
   /** Cuentas activas (habitantes o autoridades) que pueden recibir el cargo. */
   protected candidatos = computed(() => (this.lista() ?? [])
-    .filter((u) => u.rol !== 'administrador' && u.estado === 'activo' && u.uid !== this.auth.superUid() && u.uid !== this.auth.usuario()?.uid)
+    .filter((u) => u.rol !== 'administrador' && u.estado === 'activo' && !this.auth.esCuentaSuper(u) && u.uid !== this.auth.usuario()?.uid)
     .sort(this.porNombre));
   protected admins = computed(() => (this.lista() ?? [])
-    .filter((u) => u.rol === 'administrador' && u.uid !== this.auth.superUid()).sort(this.porNombre));
+    .filter((u) => u.rol === 'administrador' && !this.auth.esCuentaSuper(u)).sort(this.porNombre));
 
   private sub: Unsubscribe = this.svc.escucharTodos((l) => this.lista.set(l),
     () => { this.lista.set([]); this.error.set('No tienes permiso para gestionar administradores.'); });

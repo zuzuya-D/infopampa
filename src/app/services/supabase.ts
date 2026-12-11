@@ -4,7 +4,7 @@ import { supabaseConfig } from '../../environments/supabase.config';
 
 /** Cliente de Supabase Storage (bucket público «almacenamiento»).
  *  Devuelve siempre el link público, que es lo que se guarda en Firestore.
- *  La librería se carga solo al subir el primer archivo (no pesa en el arranque). */
+ *  La librería se carga solo al subir la primera foto (no pesa en el arranque). */
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
   private cliente: Promise<SupabaseClient> | null = null;
@@ -25,13 +25,6 @@ export class SupabaseService {
       .upload(ruta, archivo, { contentType: contentType ?? (archivo.type || undefined), upsert: false });
     if (error && !/duplicate|already exists/i.test(error.message)) throw error;
     return this.linkPublico(ruta);
-  }
-
-  /** Sube un archivo a una carpeta con nombre único (marca de tiempo + nombre limpio). */
-  async subirArchivo(archivo: File, carpeta = 'archivos'): Promise<string> {
-    const limpio = archivo.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^A-Za-z0-9._-]+/g, '-').slice(-80) || 'archivo';
-    return this.subirEn(`${carpeta}/${Date.now()}-${limpio}`, archivo);
   }
 
   /** Link público del archivo (igual que getPublicUrl de Supabase). */

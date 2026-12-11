@@ -17,8 +17,7 @@ const { url: SB_URL, publishableKey: SB_CLAVE, bucket: BUCKET } = supabaseConfig
 
 /** Fotos de avisos en Supabase Storage (bucket «almacenamiento»), en carpetas por tipo:
  *  ventas/<uid>/<avisoId>.jpg, servicios/…, objetos-perdidos/…
- *  En Firestore solo se guarda el link público de la foto (campo fotoRuta).
- *  También en modo prueba (emuladores) las fotos se suben a Supabase. */
+ *  En Firestore solo se guarda el link público de la foto (campo fotoRuta). */
 @Injectable({ providedIn: 'root' })
 export class FotosService {
   private auth = inject(AuthService);

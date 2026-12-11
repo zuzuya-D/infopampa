@@ -22,22 +22,16 @@
           Asignar administrador
         </h2>
         <div class="ad__fila">
-          <label for="ad-cuenta" class="ad__etq">Cuenta registrada</label>
-          <span class="au__sel ad__sel">
-            <select id="ad-cuenta" name="cuenta" [(ngModel)]="elegido" [disabled]="lista() === null || candidatos().length === 0"
-              [attr.aria-invalid]="intento() && !elegido" aria-describedby="ad-ayuda">
-              <option value="">{{ lista() === null ? 'Cargando cuentas…' : candidatos().length ? 'Elige una cuenta' : 'No hay cuentas disponibles' }}</option>
-              @for (u of candidatos(); track u.uid) { <option [value]="u.uid">{{ u.nombreCompleto }}</option> }
-            </select>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-          </span>
+          <label for="ad-cuenta" class="ad__etq">Buscar cuenta</label>
+          <app-buscar-cuenta idCampo="ad-cuenta" descripcion="ad-ayuda" [candidatos]="candidatos()" [cargando]="lista() === null"
+            [invalido]="intento() && !elegido" [(elegido)]="elegido" />
           <button type="button" class="fc__btn fc__btn--amarillo ad__asignar" (click)="asignar()" [disabled]="ocupado()">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /><path d="M3 21v-1a6 6 0 0 1 6-6h2.5" /><path d="M18 14v7M14.5 17.5h7" /></svg>
             Asignar cargo
           </button>
         </div>
-        @if (intento() && !elegido) { <p class="fc__error">Elige la cuenta que recibirá el cargo.</p> }
-        <p id="ad-ayuda" class="sr-only">Se muestran habitantes y autoridades con cuenta activa.</p>
+        @if (intento() && !elegido) { <p class="fc__error">Busca y elige la cuenta que recibirá el cargo.</p> }
+        <p id="ad-ayuda" class="au__ayuda">Escribe el nombre o los apellidos. Aparecen habitantes y autoridades con cuenta activa.</p>
       </section>
 
       <section class="fc__caja ad__caja" aria-labelledby="ad-actuales">

@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, effect, inject, untracked } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { Navegacion } from './components/navegacion/navegacion';
 import { LateralAutoridad } from './components/lateral-autoridad/lateral-autoridad';
 import { Confirmar } from './components/confirmar/confirmar';
@@ -34,5 +34,21 @@ export class App {
   protected lateral = computed(() => !!this.auth.usuario() && !!this.auth.perfil() && this.auth.activo() && ['autoridad', 'administrador', 'superadministrador'].includes(this.auth.rol() ?? ''));
   constructor() {
     inject(ComunidadService).iniciar();
+    this.revalidarAlCambiarSesion();
+  }
+
+  /** Si cambia la sesión, el cargo o el estado de la cuenta (por ejemplo, un administrador
+   *  suspende la cuenta o retira un cargo), vuelve a pasar por los guards la pantalla actual. */
+  private revalidarAlCambiarSesion() {
+    const router = inject(Router);
+    let anterior: string | null = null;
+    effect(() => {
+      if (!this.auth.listo()) return;
+      const clave = [this.auth.usuario()?.uid ?? '', this.auth.rol() ?? '', this.auth.activo(), this.auth.perfilFaltante()].join('|');
+      if (anterior !== null && clave !== anterior) {
+        untracked(() => router.navigateByUrl(router.url, { onSameUrlNavigation: 'reload' }));
+      }
+      anterior = clave;
+    });
   }
 }

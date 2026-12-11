@@ -12,7 +12,9 @@ service cloud.firestore {
     function comunicadoRef(id) { return /databases/$(database)/documents/comunicados/$(id); }
     function sistema() { return /databases/$(database)/documents/config/sistema; }
     function esSuperUid(id) { return exists(sistema()) && get(sistema()).data.superadminUid == id; }
-    function esSuper() { return sesion() && esSuperUid(miUid()); }
+    // Superadministrador: su UID en config/sistema o el cargo «superadministrador» en su perfil.
+    // Ese cargo solo se puede poner desde la consola de Firebase (estas reglas nunca lo permiten).
+    function esSuper() { return sesion() && (esSuperUid(miUid()) || (tengoPerfil() && yo().rol == 'superadministrador')); }
     function miPerfilRef() { return /databases/$(database)/documents/usuarios/$(miUid()); }
     function tengoPerfil() { return exists(miPerfilRef()); }
     function yo() { return get(miPerfilRef()).data; }
@@ -74,7 +76,7 @@ service cloud.firestore {
 
       // Cargos. Nadie se asigna cargos a sí mismo ni toca al superadministrador.
       // Administrador: solo habitante <-> autoridad. Superadministrador: también administrador.
-      allow update: if gestion() && miUid() != id && !esSuperUid(id)
+      allow update: if gestion() && miUid() != id && !esSuperUid(id) && resource.data.rol != 'superadministrador'
         && soloCambia(['rol', 'rolAsignadoPor', 'rolAsignadoEn'])
         && request.resource.data.rolAsignadoPor == miUid()
         && request.resource.data.rolAsignadoEn == request.time
@@ -84,7 +86,7 @@ service cloud.firestore {
         );
 
       // Suspensión, baja o reactivación con motivo registrado.
-      allow update: if gestion() && miUid() != id && !esSuperUid(id)
+      allow update: if gestion() && miUid() != id && !esSuperUid(id) && resource.data.rol != 'superadministrador'
         && soloCambia(['estado', 'motivoEstado', 'estadoCambiadoPor', 'estadoCambiadoEn'])
         && request.resource.data.estado in ['activo', 'suspendido', 'baja']
         && request.resource.data.estadoCambiadoPor == miUid()

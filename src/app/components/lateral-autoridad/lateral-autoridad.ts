@@ -105,7 +105,6 @@ export class LateralAutoridad {
     campana: ['M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z', 'M10 20.5a2 2 0 0 0 4 0'],
     usuarios: ['M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', 'M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1', 'M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 3.5 5v1'],
     escudo: ['M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z', 'M8.8 12l2.2 2.2 4.3-4.4'],
-    nube: ['M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5', 'M12 12v8M9 15l3-3 3 3'],
     persona: ['M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1'],
     engranaje: ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'],
   };
@@ -118,7 +117,6 @@ export class LateralAutoridad {
       { ruta: '/gestion/autoridades', texto: 'Autoridades', trazos: t.escudo },
       { ruta: '/gestion/cuentas', texto: 'Usuarios', tambien: ['/gestion/cuentas/'], trazos: t.persona },
       { ruta: '/super/supervision', texto: 'Publicaciones', tambien: ['/gestion/pendientes', '/gestion/publicados', '/gestion/revisar', '/gestion/mis-comunicados', '/gestion/comunicado', '/avisos', '/comunicados'], trazos: t.comunicados, num: true },
-      { ruta: '/subir-archivo', texto: 'Archivos', trazos: t.nube },
       { ruta: '/super/comunidad', texto: 'Configuración', trazos: t.engranaje },
     ];
     if (this.esAdmin()) return [
@@ -128,7 +126,6 @@ export class LateralAutoridad {
       { ruta: '/gestion/autoridades', texto: 'Autoridades', trazos: t.escudo },
       { ruta: '/gestion/mis-comunicados', texto: 'Comunicados', tambien: ['/gestion/comunicado', '/comunicados'], trazos: t.comunicados },
       { ruta: '/calendario', texto: 'Agenda', trazos: t.agenda },
-      { ruta: '/subir-archivo', texto: 'Archivos', trazos: t.nube },
     ];
     return [
       { ruta: '/autoridad', texto: 'Inicio', exacto: true, trazos: t.inicio },

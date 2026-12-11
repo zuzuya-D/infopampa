@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { auth, modoEmulador } from './firebase';
+import { auth } from './firebase';
 import { environment } from '../../environments/environment';
 
 /** Llama a la función de confianza (Supabase Edge Function «infopampa-api»).
@@ -7,14 +7,12 @@ import { environment } from '../../environments/environment';
  *  el permiso en Firestore antes de cada operación. */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  /** Con emuladores la función real no sirve (valida sesiones y datos de Firebase real):
-   *  en ese modo se considera no configurada y la app usa sus alternativas locales. */
   get configurada(): boolean {
-    return !!environment.apiUrl && !modoEmulador;
+    return !!environment.apiUrl;
   }
 
   async llamar<T>(accion: string, datos: Record<string, unknown> = {}): Promise<T> {
-    if (!this.configurada) throw new Error(modoEmulador ? 'Modo prueba: la función de Supabase no se usa con emuladores.' : 'Falta configurar la función de confianza (apiUrl).');
+    if (!this.configurada) throw new Error('Falta configurar la función de confianza (apiUrl).');
     const u = auth.currentUser;
     if (!u) throw new Error('Inicia sesión para continuar.');
     const token = await u.getIdToken();

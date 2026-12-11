@@ -1,11 +1,11 @@
-import { Routes } from '@angular/router';
-import { invitadoGuard, perfilFaltanteGuard, raizGuard, rolGuard, sesionGuard } from './guards/auth.guard';
+import { Route, Routes } from '@angular/router';
+import { cuentaInactivaGuard, invitadoGuard, perfilFaltanteGuard, raizGuard, rolGuard, sesionGuard } from './guards/auth.guard';
 
 const REVISORES = ['autoridad', 'administrador', 'superadministrador'];
 const GESTION = ['administrador', 'superadministrador'];
 const SUPER = ['superadministrador'];
 
-export const routes: Routes = [
+const rutas: Routes = [
   { path: '', pathMatch: 'full', canActivate: [raizGuard], children: [] },
 
   // Acceso
@@ -13,11 +13,11 @@ export const routes: Routes = [
   { path: 'registro', canActivate: [invitadoGuard], loadComponent: () => import('./pages/registro/registro.page').then((m) => m.RegistroPage), title: 'Crear cuenta · InfoPampa' },
   { path: 'recuperar', loadComponent: () => import('./pages/recuperar/recuperar.page').then((m) => m.RecuperarPage), title: 'Recuperar contraseña · InfoPampa' },
   { path: 'completar-perfil', canActivate: [perfilFaltanteGuard], loadComponent: () => import('./pages/completar-perfil/completar-perfil.page').then((m) => m.CompletarPerfilPage), title: 'Completar perfil · InfoPampa' },
-  { path: 'cuenta-inactiva', loadComponent: () => import('./pages/cuenta-inactiva/cuenta-inactiva.page').then((m) => m.CuentaInactivaPage), title: 'Cuenta inactiva · InfoPampa' },
+  { path: 'cuenta-inactiva', canActivate: [cuentaInactivaGuard], loadComponent: () => import('./pages/cuenta-inactiva/cuenta-inactiva.page').then((m) => m.CuentaInactivaPage), title: 'Cuenta inactiva · InfoPampa' },
 
   // Comunidad (todos los cargos)
   {
-    path: '', canActivate: [sesionGuard], children: [
+    path: '', canActivate: [sesionGuard], canActivateChild: [sesionGuard], children: [
       { path: 'inicio', loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage), title: 'Inicio · InfoPampa' },
       { path: 'comunicados', loadComponent: () => import('./pages/comunicados/comunicados.page').then((m) => m.ComunicadosPage), title: 'Comunicados · InfoPampa' },
       { path: 'comunicados/:id', loadComponent: () => import('./pages/comunicado-detalle/comunicado-detalle.page').then((m) => m.ComunicadoDetallePage), title: 'Comunicado · InfoPampa' },
@@ -43,7 +43,6 @@ export const routes: Routes = [
       { path: 'admin', canActivate: [rolGuard], data: { roles: ['administrador'] }, loadComponent: () => import('./pages/panel-admin/panel-admin.page').then((m) => m.PanelAdminPage), title: 'Panel de administración · InfoPampa' },
       { path: 'gestion/publicados', canActivate: [rolGuard], data: { roles: GESTION }, loadComponent: () => import('./pages/avisos-publicados/avisos-publicados.page').then((m) => m.AvisosPublicadosPage), title: 'Avisos publicados · InfoPampa' },
       { path: 'gestion/autoridades', canActivate: [rolGuard], data: { roles: GESTION }, loadComponent: () => import('./pages/autoridades/autoridades.page').then((m) => m.AutoridadesPage), title: 'Gestionar autoridades · InfoPampa' },
-      { path: 'subir-archivo', canActivate: [rolGuard], data: { roles: GESTION }, loadComponent: () => import('./pages/subir-archivo/subir-archivo').then((m) => m.SubirArchivo), title: 'Subir archivo · InfoPampa' },
       { path: 'gestion/cuentas', canActivate: [rolGuard], data: { roles: GESTION }, loadComponent: () => import('./pages/cuentas/cuentas.page').then((m) => m.CuentasPage), title: 'Cuentas · InfoPampa' },
       { path: 'gestion/cuentas/:uid', canActivate: [rolGuard], data: { roles: GESTION }, loadComponent: () => import('./pages/cuenta-ficha/cuenta-ficha.page').then((m) => m.CuentaFichaPage), title: 'Ficha de cuenta · InfoPampa' },
 
@@ -56,3 +55,15 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: '' },
 ];
+
+/** Las rutas con guard se vuelven a validar cuando la app recarga la URL actual
+ *  (lo hace App al cambiar la sesión, el cargo o el estado de la cuenta). */
+function revalidar(lista: Routes): Routes {
+  return lista.map((r): Route => ({
+    ...r,
+    ...(r.canActivate || r.canActivateChild ? { runGuardsAndResolvers: 'always' as const } : {}),
+    ...(r.children ? { children: revalidar(r.children) } : {}),
+  }));
+}
+
+export const routes: Routes = revalidar(rutas);

@@ -9,7 +9,7 @@ infopampa/
 ├─ src/app/
 │  ├─ models/        usuario, aviso, comunicado, notificación, comunidad
 │  ├─ services/      auth, perfil, avisos, comunicados, fotos, cartilla (WhatsApp), push, usuarios…
-│  ├─ guards/        sesión, cargo (rol), invitado, perfil faltante
+│  ├─ guards/        sesión, cargo (rol), invitado, perfil faltante, cuenta inactiva
 │  ├─ components/    encabezado común (foto del colegio o panorámica), calendario, tarjetas, diálogos
 │  ├─ pages/         una carpeta por pantalla
 │  └─ app.routes.ts  rutas protegidas por cargo
@@ -17,8 +17,7 @@ infopampa/
 ├─ public/img/       Portada_Colegio_Pampamarca.jpg, Portada_Panoramica_Pampamarca.jpg, logotipo
 ├─ public/firebase-messaging-sw.js   notificaciones push
 ├─ firebase/         firestore.rules + firestore.indexes.json
-├─ supabase/         función de confianza (Edge Function) y SQL del bucket privado
-└─ pruebas/          pruebas automáticas de las reglas con el emulador
+└─ supabase/         función de confianza (Edge Function) y SQL del bucket privado
 ```
 
 ## Cómo funciona la seguridad
@@ -38,7 +37,7 @@ infopampa/
 
 ## 1. Instalar y ejecutar en Windows 11 (terminal de VS Code)
 
-Requisitos: Node.js 20 o superior y Google Chrome. Para probar con emuladores también hacen falta Java y la Firebase CLI (`npm i -g firebase-tools`).
+Requisitos: Node.js 20 o superior y Google Chrome.
 
 1. Abre la carpeta `infopampa` en VS Code (Archivo › Abrir carpeta).
 2. Abre la terminal con <kbd>Ctrl</kbd>+<kbd>ñ</kbd>, o en Terminal › Nueva terminal.
@@ -55,26 +54,6 @@ Requisitos: Node.js 20 o superior y Google Chrome. Para probar con emuladores ta
    npm start
    ```
 6. Abre Chrome en **http://localhost:4200**.
-
-### Probar en local con emuladores (sin tocar el proyecto real)
-
-Abre dos terminales en VS Code:
-
-```powershell
-# Terminal 1
-npm run emuladores
-# Terminal 2
-npm start
-```
-
-Abre **http://localhost:4200/?emulador=1**. La pestaña queda conectada a los emuladores hasta que la cierres. Para crear el superadministrador en el emulador, abre http://127.0.0.1:4000 › Firestore y crea el documento `config/sistema` con el campo `superadminUid`.
-
-Pruebas automáticas de las reglas:
-
-```powershell
-npm --prefix pruebas install
-npm run test:reglas
-```
 
 ---
 
@@ -120,18 +99,3 @@ npm run test:reglas
    ```
    * `--no-verify-jwt` es necesario porque la función verifica el token de **Firebase**, no el de Supabase.
    * Cuando publiques la app, agrega su dirección a `APP_URL` y a `ORIGENES_PERMITIDOS`, separadas por comas.
-
----
-
-## 4. Estado de las pruebas
-
-| Recorrido | Probado en local (emuladores + Chrome) | Requiere el proyecto real |
-|---|---|---|
-| Registro, ingreso, cierre de sesión, apertura del panel según el cargo | ✔ | — |
-| Envío del correo «Olvidé mi contraseña» | Pantalla ✔ | El correo real lo envía Firebase |
-| Aviso «Perdí un objeto» → pendiente → otro vecino no lo ve → la autoridad aprueba → aparece en Objetos → la autora lo retira | ✔ (sin foto) | **Foto**: requiere Supabase y la función |
-| Servicio sin tarifa ni foto, rechazo con motivo obligatorio y visible para el autor | ✔ | — |
-| Campos de venta, alquiler, hallazgo y otro anuncio | ✔ (reglas) | — |
-| Tres actividades a la misma hora: sombreado, agenda, notificaciones dentro de la app, cartilla, retiro de una sola | ✔ | **Push** al celular: requiere VAPID y la función |
-| Superadministrador → administrador → autoridad; retiro de cargos; un habitante no entra a la gestión por URL | ✔ | — |
-| Reglas de Firestore (6 grupos de pruebas automáticas) | ✔ `npm run test:reglas` | — |

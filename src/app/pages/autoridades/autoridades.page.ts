@@ -1,5 +1,4 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Unsubscribe } from 'firebase/firestore';
 import { UsuariosService } from '../../services/usuarios.service';
@@ -8,11 +7,12 @@ import { DialogosService } from '../../services/dialogos.service';
 import { MensajesService } from '../../services/mensajes.service';
 import { ETIQUETA_ROL, Usuario } from '../../models/usuario.model';
 import { mensajeError } from '../../utils/errores';
+import { BuscarCuenta } from '../../components/buscar-cuenta/buscar-cuenta';
 
 /** Designar o retirar el cargo de autoridad a habitantes registrados. */
 @Component({
   selector: 'app-autoridades',
-  imports: [FormsModule, RouterLink],
+  imports: [RouterLink, BuscarCuenta],
   templateUrl: './autoridades.page.html',
   styleUrls: ['../panel-autoridad/panel-autoridad.page.css', '../cuenta-ficha/cuenta-ficha.page.css', './autoridades.page.css'],
 })

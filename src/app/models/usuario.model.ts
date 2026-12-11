@@ -11,7 +11,8 @@ export interface Usuario {
   nombreBusqueda: string;
   correo: string;
   celular: string;
-  rol: Exclude<Rol, 'superadministrador'>;
+  /** «superadministrador» solo se asigna desde la consola de Firebase. */
+  rol: Rol;
   estado: EstadoCuenta;
   motivoEstado?: string | null;
   rolAsignadoPor?: string | null;

@@ -36,7 +36,7 @@ export class CuentaFichaPage implements OnDestroy {
   });
   protected estadoTxt = computed(() => { const e = this.u()?.estado; return e === 'activo' ? 'Activa' : e === 'baja' ? 'De baja' : 'Suspendida'; });
 
-  protected esSuperObjetivo = computed(() => this.u()?.uid === this.auth.superUid());
+  protected esSuperObjetivo = computed(() => !!this.u() && this.auth.esCuentaSuper(this.u()!));
   protected cargo = computed(() => this.esSuperObjetivo() ? ETIQUETA_ROL.superadministrador : this.u() ? ETIQUETA_ROL[this.u()!.rol] : '');
   protected puede = computed(() => !!this.u() && this.svc.puedeAdministrar(this.u()!));
   protected puedeAdmins = computed(() => this.puede() && this.auth.esSuper());

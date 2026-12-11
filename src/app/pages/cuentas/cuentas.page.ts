@@ -32,10 +32,9 @@ export class CuentasPage implements OnDestroy {
 
   protected visibles = computed(() => {
     const q = normalizar(this.q());
-    const sup = this.auth.superUid();
     return (this.lista() ?? []).filter((u) => {
       const f = this.filtro();
-      const okF = f === 'todos' || (f === 'inactivos' ? u.estado !== 'activo' : u.rol === f && u.uid !== sup);
+      const okF = f === 'todos' || (f === 'inactivos' ? u.estado !== 'activo' : u.rol === f && !this.auth.esCuentaSuper(u));
       return okF && (!q || u.nombreBusqueda?.includes(q) || u.correo?.includes(q));
     });
   });
@@ -49,7 +48,7 @@ export class CuentasPage implements OnDestroy {
   protected pestanas: { v: Filtro; t: string }[] = [
     { v: 'todos', t: 'Todos' }, { v: 'habitante', t: 'Habitantes' }, { v: 'autoridad', t: 'Autoridades' },
   ];
-  rolClase(u: Usuario) { return u.uid === this.auth.superUid() ? 'superadministrador' : u.rol; }
+  rolClase(u: Usuario) { return this.auth.esCuentaSuper(u) ? 'superadministrador' : u.rol; }
 
   iniciales(u: Usuario) {
     const a = (u.nombre || '').trim().charAt(0);
@@ -59,6 +58,6 @@ export class CuentasPage implements OnDestroy {
 
   estadoTxt(u: Usuario) { return u.estado === 'activo' ? 'Activa' : u.estado === 'baja' ? 'De baja' : 'Suspendida'; }
 
-  cargo(u: Usuario) { return u.uid === this.auth.superUid() ? ETIQUETA_ROL.superadministrador : ETIQUETA_ROL[u.rol]; }
+  cargo(u: Usuario) { return this.auth.esCuentaSuper(u) ? ETIQUETA_ROL.superadministrador : ETIQUETA_ROL[u.rol]; }
   ngOnDestroy() { this.sub(); }
 }

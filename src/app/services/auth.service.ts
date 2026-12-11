@@ -24,7 +24,8 @@ export class AuthService {
   readonly perfilFaltante = signal(false);
   readonly errorPerfil = signal<string | null>(null);
 
-  readonly esSuper = computed(() => !!this.usuario() && this.usuario()!.uid === this.superUid());
+  /** Igual que esSuper() en las reglas: UID en config/sistema o cargo «superadministrador» en el perfil. */
+  readonly esSuper = computed(() => !!this.usuario() && (this.usuario()!.uid === this.superUid() || this.perfil()?.rol === 'superadministrador'));
   readonly rol = computed<Rol | null>(() => {
     if (this.esSuper()) return 'superadministrador';
     return this.perfil()?.rol ?? null;
@@ -34,7 +35,14 @@ export class AuthService {
   readonly puedePublicar = this.puedeRevisar;
   readonly esGestion = computed(() => ['administrador', 'superadministrador'].includes(this.rol() ?? ''));
 
+  /** ¿Esta cuenta es la del superadministrador? */
+  esCuentaSuper(u: Pick<Usuario, 'uid' | 'rol'>): boolean {
+    return u.uid === this.superUid() || u.rol === 'superadministrador';
+  }
+
   private cancelarPerfil: Unsubscribe | null = null;
+  /** Aumenta en cada cambio de sesión: descarta respuestas de una sesión anterior. */
+  private sesionActual = 0;
   private resolverListo!: () => void;
   private resuelto = false;
   private promesaListo = new Promise<void>((r) => (this.resolverListo = r));
@@ -57,6 +65,7 @@ export class AuthService {
   }
 
   private async alCambiarSesion(u: User | null) {
+    const id = ++this.sesionActual;
     this.reiniciarListo();
     this.cancelarPerfil?.();
     this.cancelarPerfil = null;
@@ -71,8 +80,10 @@ export class AuthService {
     }
     try {
       const sis = await getDoc(doc(db, 'config', 'sistema'));
+      if (id !== this.sesionActual) return;
       this.superUid.set((sis.data()?.['superadminUid'] as string) ?? null);
     } catch {
+      if (id !== this.sesionActual) return;
       this.superUid.set(null);
     }
     this.cancelarPerfil = onSnapshot(

@@ -24,22 +24,16 @@
         </h2>
         <div class="au__fila">
           <div class="fc__campo">
-            <label for="au-cuenta">Cuenta del habitante</label>
-            <span class="au__sel">
-              <select id="au-cuenta" name="cuenta" [(ngModel)]="elegido" [disabled]="lista() === null || candidatos().length === 0"
-                [attr.aria-invalid]="intento() && !elegido" aria-describedby="au-ayuda">
-                <option value="">{{ lista() === null ? 'Cargando cuentas…' : candidatos().length ? 'Elige un habitante' : 'No hay habitantes activos' }}</option>
-                @for (u of candidatos(); track u.uid) { <option [value]="u.uid">{{ u.nombreCompleto }} · {{ u.correo }}</option> }
-              </select>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-            </span>
+            <label for="au-cuenta">Buscar habitante por nombre y apellidos</label>
+            <app-buscar-cuenta idCampo="au-cuenta" descripcion="au-ayuda" [candidatos]="candidatos()" [cargando]="lista() === null"
+              [invalido]="intento() && !elegido" [(elegido)]="elegido" />
           </div>
           <button type="button" class="fc__btn fc__btn--amarillo au__asignar" (click)="asignar()" [disabled]="ocupado()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><path d="M8.8 12l2.2 2.2 4.3-4.4" /></svg>
             Asignar cargo de autoridad
           </button>
         </div>
-        @if (intento() && !elegido) { <p class="fc__error">Elige la cuenta del habitante.</p> }
+        @if (intento() && !elegido) { <p class="fc__error">Busca y elige la cuenta del habitante.</p> }
         <p id="au-ayuda" class="au__ayuda">El nuevo permiso se aplica a la cuenta que la persona ya utiliza.</p>
       </section>
 

@@ -40,7 +40,7 @@ export class UsuariosService {
   /** ¿Puede el usuario actual administrar esta cuenta? (la interfaz refleja las reglas). */
   puedeAdministrar(objetivo: Usuario): boolean {
     const yo = this.auth.usuario()?.uid;
-    if (!yo || objetivo.uid === yo || objetivo.uid === this.auth.superUid()) return false;
+    if (!yo || objetivo.uid === yo || this.auth.esCuentaSuper(objetivo)) return false;
     if (this.auth.esSuper()) return true;
     return this.auth.rol() === 'administrador' && objetivo.rol !== 'administrador';
   }
