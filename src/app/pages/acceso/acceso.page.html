@@ -1,0 +1,53 @@
+<main class="acceso-fondo">
+  <div class="acceso-card">
+    <figure class="acceso-foto">
+      <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="Vista aérea de {{ comunidad().nombre }}" />
+      <figcaption>
+        <span class="acceso-foto__nombre">{{ comunidad().nombre }}</span>
+        <span class="acceso-foto__lugar"><app-icono nombre="ubicacion" [tam]="20" /> {{ lugar() }}</span>
+      </figcaption>
+    </figure>
+
+    <section class="acceso-panel" aria-labelledby="t-ingresar">
+      <img class="acceso-logo" src="/img/logo-infopampa.png" alt="InfoPampa" />
+      <h1 id="t-ingresar" class="acceso-titulo">Inicia sesión</h1>
+
+      <form class="acceso-form" (ngSubmit)="ingresar()" novalidate>
+        <div class="acceso-campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email"
+            placeholder="nombre@ejemplo.com" [(ngModel)]="correo"
+            [attr.aria-invalid]="intento() && !correo.trim()" required />
+          @if (intento() && !correo.trim()) { <p class="acceso-error">Escribe tu correo.</p> }
+        </div>
+
+        <div class="acceso-campo">
+          <label for="clave">Contraseña</label>
+          <div class="acceso-clave">
+            <input id="clave" name="clave" [type]="verClave() ? 'text' : 'password'" autocomplete="current-password"
+              placeholder="••••••••" [(ngModel)]="contrasena" [attr.aria-invalid]="intento() && !contrasena" required />
+            <button type="button" class="acceso-ojo" (click)="verClave.set(!verClave())"
+              [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'" [attr.aria-pressed]="verClave()">
+              <app-icono [nombre]="verClave() ? 'x' : 'ojo'" [tam]="20" />
+            </button>
+          </div>
+          @if (intento() && !contrasena) { <p class="acceso-error">Escribe tu contraseña.</p> }
+          <a routerLink="/recuperar" class="acceso-olvide">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        @if (error(); as e) {
+          <div class="aviso-caja aviso-caja--error" role="alert"><app-icono nombre="alerta" /><p>{{ e }}</p></div>
+        }
+
+        <button type="submit" class="acceso-btn" [disabled]="enviando()">
+          @if (enviando()) { Ingresando… } @else { Ingresar
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          }
+        </button>
+      </form>
+
+      <p class="acceso-nuevo">¿Aún no tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+    </section>
+  </div>
+</main>

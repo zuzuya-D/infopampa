@@ -1,0 +1,276 @@
+.ap__filtros {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 640px) {
+  .ap__filtros {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+.ap__buscar,
+.ap__tipo {
+  position: relative;
+  display: block;
+}
+
+.ap__buscar svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3e4a3b;
+  pointer-events: none;
+}
+
+.ap__tipo svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3e4a3b;
+  pointer-events: none;
+}
+
+.ap__buscar input,
+.ap__tipo select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid #c9cfc3;
+  border-radius: 8px;
+  background: #fff;
+  color: #13240f;
+  font: inherit;
+  font-size: 0.98rem;
+}
+
+.ap__buscar input {
+  padding: 0 12px 0 40px;
+}
+
+.ap__tipo select {
+  appearance: none;
+  padding: 0 40px 0 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ap__buscar input:focus,
+.ap__tipo select:focus {
+  outline: 3px solid #f5c518;
+  outline-offset: 0;
+  border-color: #0b3d22;
+}
+
+.ap__vacio {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #c9cfc3;
+  border-radius: 10px;
+  color: #3e4a3b;
+}
+
+.ap__vacio--error {
+  border-color: #f0c4bf;
+  background: #fdecea;
+  color: #8a1c12;
+}
+
+.ap__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid #dfe3da;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ap__ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #e7f1df;
+  color: #1d3b17;
+}
+
+.ap__info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.ap__titulo {
+  color: #13240f;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ap__tipo-txt {
+  color: #3e4a3b;
+  font-size: 0.92rem;
+}
+
+.ap__quien {
+  color: #6a7365;
+  font-size: 0.8rem;
+}
+
+.ap__estado {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #fdefc4;
+  color: #5b3b00;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ap__revisar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 98px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #f5c518;
+  color: #13240f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ap__revisar:hover {
+  background: #e8b70c;
+}
+
+.ap__revisar:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .ap {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ap__estado {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .ap__revisar {
+    grid-column: 1 / -1;
+  }
+
+  .pa__hoja {
+    padding-bottom: 96px;
+  }
+}
+
+/* ---- Pestañas (administración) ---- */
+.ap__sub {
+  margin-bottom: 8px;
+}
+
+.ap__pestanas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #dfe3da;
+}
+
+.ap__pestana {
+  min-width: 92px;
+  padding: 8px 16px 9px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: #3e4a3b;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ap__pestana:hover {
+  color: #0b3d22;
+}
+
+.ap__pestana--activa {
+  border-bottom-color: #0b3d22;
+  color: #0b3d22;
+  font-weight: 800;
+}
+
+.ap__pestana:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+}
+
+.ap__estado--publicado {
+  background: #d5ecc4;
+  color: #1d4d16;
+}
+
+.ap__ver {
+  background: #fff;
+  border: 1px solid #b9c1b2;
+}
+
+.ap__ver:hover {
+  background: #f1f4ed;
+}
+
+.ap__acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.ap__quitar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d9a3a8;
+  border-radius: 8px;
+  background: #fff;
+  color: #8a1c12;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ap__quitar:hover {
+  background: #fdf1f1;
+}
+
+.ap__quitar:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .ap__acciones {
+    grid-column: 1 / -1;
+  }
+
+  .ap__acciones > * {
+    flex: 1;
+  }
+}

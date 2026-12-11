@@ -1,0 +1,43 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <div class="pad__cab">
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" /><path d="M9 20.5h6M12 16.5v4" /></svg>
+      <h1 class="pa__titulo">Control general de InfoPampa</h1>
+    </div>
+
+    <div class="pad__tarjetas">
+      <a class="pad__t ps__t" routerLink="/super/administradores">
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="20" r="8" /><circle cx="14" cy="26" r="6" /><circle cx="50" cy="26" r="6" /><path d="M18 50v-2a14 14 0 0 1 28 0v2" /><path d="M4 50v-1a10 10 0 0 1 13-9.5M60 50v-1a10 10 0 0 0-13-9.5" /></svg>
+        <span class="pad__tt">Gestionar administradores</span>
+        <span class="ps__acceder" aria-hidden="true">Acceder <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+      <a class="pad__t ps__t" routerLink="/super/supervision">
+        @if ((conteos.pendientes() ?? 0) > 0) { <span class="pad__num" [attr.aria-label]="conteos.pendientes() + ' avisos por revisar'">{{ conteos.pendientes() }}</span> }
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h36v40l-10 12H14z" /><path d="M50 46H40v12" /><path d="M22 18h20M22 27h20M22 36h12" /></svg>
+        <span class="pad__tt">Supervisar publicaciones</span>
+        <span class="ps__acceder" aria-hidden="true">Acceder <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+      <a class="pad__t ps__t" routerLink="/super/comunidad">
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l16-6 20 6 16-6v36l-16 6-20-6-16 6z" /><path d="M22 12v36M42 18v36" /><path d="M42 6a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7z" fill="#fff" /><circle cx="42" cy="13" r="2.4" /></svg>
+        <span class="pad__tt">Datos de la comunidad</span>
+        <span class="ps__acceder" aria-hidden="true">Acceder <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+    </div>
+
+    <a class="ps__fila" routerLink="/gestion/cuentas">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" /><path d="M2.5 20v-1a6 6 0 0 1 9-5.2" /><path d="M17 11l4.5 1.8v3c0 2.6-1.9 4.6-4.5 5.4-2.6-.8-4.5-2.8-4.5-5.4v-3z" /><path d="M15.3 16.3l1.2 1.2 2.2-2.3" /></svg>
+      <span>Consultar usuarios y autoridades</span>
+      <svg class="ps__flecha" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+    </a>
+
+    <app-push-banner />
+  </div>
+</div>

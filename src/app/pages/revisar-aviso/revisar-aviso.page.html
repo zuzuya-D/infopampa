@@ -1,0 +1,84 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <a class="rv__volver" routerLink="/gestion/pendientes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      Avisos pendientes
+    </a>
+    <h1 class="pa__titulo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2" /><rect x="8" y="2.5" width="8" height="3.5" rx="1" /><path d="M9 13.5l2 2 4-4.5" /></svg>
+      Revisar un aviso
+    </h1>
+
+    @if (a() === undefined) {
+      <p class="rv__nota">Cargando…</p>
+    } @else if (a() === null) {
+      <p class="rv__nota">Este aviso ya no existe: su autor lo eliminó.</p>
+    } @else {
+      @let av = a()!;
+      <article class="rv">
+        <div class="rv__arriba">
+          <div class="rv__foto">
+            @if (foto(); as u) { <img [src]="u" [alt]="'Foto: ' + av.titulo" /> }
+            @else { <span class="rv__sinfoto"><app-icono [nombre]="def()!.icono" [tam]="44" />{{ av.fotoRuta ? 'Cargando foto…' : 'Sin foto' }}</span> }
+          </div>
+          <div class="rv__datos">
+            <h2 class="rv__titulo">{{ av.titulo }}</h2>
+            <div class="rv__chips">
+              <span class="rv__chip">{{ tipoTxt() }}</span>
+              <span class="rv__chip" [class]="'rv__chip rv__chip--' + av.estado">{{ estadoTxt() }}</span>
+            </div>
+            <dl class="rv__ficha">
+              @if (av.lugar) { <div><dt>{{ def()!.etiquetaLugar }}</dt><dd>{{ av.lugar }}</dd></div> }
+              @if (av.fecha) { <div><dt>{{ def()!.etiquetaFecha }}</dt><dd>{{ fechaSinDia(av.fecha) }}@if (av.hora) { · {{ f.horaLegible(av.hora) }} }</dd></div> }
+              @if (av.precio !== null) { <div><dt>{{ def()!.etiquetaPrecio }}</dt><dd>{{ f.formatoSoles(av.precio) }}</dd></div> }
+              <div><dt>Celular de contacto</dt><dd><a [href]="'tel:' + av.celular">{{ celular(av.celular) }}</a></dd></div>
+              <div><dt>Enviado por</dt><dd>{{ av.autorNombre }} · {{ f.momentoLima(av.creadoEn) }}</dd></div>
+            </dl>
+          </div>
+        </div>
+        @if (av.descripcion) { <p class="rv__desc">{{ av.descripcion }}</p> }
+      </article>
+
+      @if (av.estado === 'pendiente') {
+        <div class="rv__campo">
+          <label for="rv-motivo">Motivo del rechazo · obligatorio si se rechaza</label>
+          <textarea id="rv-motivo" name="motivo" rows="2" maxlength="300" [(ngModel)]="motivo"
+            placeholder="Escribe el motivo para el autor del aviso." [attr.aria-invalid]="intentoRechazo() && !motivo.trim()"
+            aria-describedby="rv-motivo-err"></textarea>
+          @if (intentoRechazo() && !motivo.trim()) { <p id="rv-motivo-err" class="rv__error">Escribe el motivo para poder rechazar el aviso.</p> }
+        </div>
+
+        <div class="rv__botones">
+          <button type="button" class="rv__btn rv__btn--aprobar" (click)="aprobar()" [disabled]="enviando()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            Aprobar aviso
+          </button>
+          <button type="button" class="rv__btn rv__btn--rechazar" (click)="rechazar()" [disabled]="enviando()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            Rechazar aviso
+          </button>
+        </div>
+      } @else {
+        <div class="rv__resultado" role="status">
+          @if (av.estado === 'aprobado') {
+            <span class="rv__chip rv__chip--aprobado rv__chip--grande">Aviso publicado</span>
+            <button type="button" class="rv__btn rv__btn--wa" (click)="compartir()"><app-icono nombre="whatsapp" [tam]="20" /> Compartir por WhatsApp</button>
+          } @else {
+            <span class="rv__chip rv__chip--rechazado rv__chip--grande">Aviso rechazado</span>
+            @if (av.motivoRechazo) { <span class="rv__motivo">Motivo: {{ av.motivoRechazo }}</span> }
+          }
+          @if (av.revisadoPorNombre) { <span class="rv__quien">Revisado por {{ av.revisadoPorNombre }}@if (av.revisadoEn) { · {{ f.momentoLima(av.revisadoEn) }} }</span> }
+        </div>
+        <a class="rv__siguiente" routerLink="/gestion/pendientes">Volver a los avisos pendientes →</a>
+      }
+    }
+  </div>
+</div>

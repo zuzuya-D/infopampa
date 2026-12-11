@@ -1,0 +1,61 @@
+<section class="cal" [class.cal--simple]="simple()" [class.cal--completa]="leyendaCompleta()" aria-label="Calendario comunal">
+  <div class="cal__cab">
+    <button type="button" class="cal__flecha" (click)="mover(-1)" aria-label="Mes anterior">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <h2 class="cal__mes" aria-live="polite">{{ titulo() }}</h2>
+    <button type="button" class="cal__flecha" (click)="mover(1)" aria-label="Mes siguiente">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+
+  <table class="cal__tabla" role="grid">
+    <thead><tr>@for (d of dias; track d; let i = $index) { <th scope="col" [attr.abbr]="d">{{ simple() ? letras[i] : d }}</th> }</tr></thead>
+    <tbody>
+      @for (s of semanas(); track $index) {
+        <tr>
+          @for (c of s; track $index) {
+            <td>
+              @if (c) {
+                <button type="button" class="cal__dia" [attr.data-dia]="c.clave"
+                  [class.cal__dia--hoy]="c.clave === hoy"
+                  [class.cal__dia--act]="c.actividades.length > 0"
+                  [class.cal__dia--sel]="c.clave === seleccionado()"
+                  [attr.aria-pressed]="c.clave === seleccionado()"
+                  [attr.aria-label]="etiquetaDia(c)"
+                  [tabindex]="c.clave === seleccionado() ? 0 : -1"
+                  (click)="elegir(c)" (keydown)="teclado($event, c)">
+                  <span class="cal__num">{{ c.dia }}</span>
+                  @if (c.clave === hoy && !simple()) { <span class="cal__hoy" aria-hidden="true">Hoy</span> }
+                  @if (c.actividades.length && !simple()) {
+                    <span class="cal__puntos" aria-hidden="true">
+                      @for (a of c.actividades.slice(0, 3); track a.id) { <i [style.background]="color(a)"></i> }
+                      @if (c.actividades.length > 3) { <b>+</b> }
+                    </span>
+                  }
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (simple()) {
+    <ul class="cal__leyenda cal__leyenda--simple" aria-label="Leyenda">
+      <li><span class="lsim lsim--hoy"></span> Hoy</li>
+      <li><span class="lsim lsim--act"></span> Con actividad</li>
+      @if (leyendaCompleta()) { <li><span class="lsim lsim--sel"></span> Fecha seleccionada</li> }
+    </ul>
+  } @else {
+  <ul class="cal__leyenda" aria-label="Leyenda">
+    <li><span class="ley ley--hoy"></span> Hoy</li>
+    <li><span class="ley ley--act"></span> Con actividades</li>
+    <li><span class="ley ley--sel"></span> Seleccionado</li>
+  </ul>
+  }
+  @if (!enMesActual()) {
+    <button type="button" class="cal__irhoy" (click)="irHoy()">Ir a hoy</button>
+  }
+</section>

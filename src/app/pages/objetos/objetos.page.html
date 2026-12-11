@@ -1,0 +1,84 @@
+<div class="obj">
+  @if (esHabitante()) { <app-barra-habitante activa="inicio" /> }
+
+  <div class="obj__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="obj__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+
+    <div class="obj__cab">
+      <h1 class="obj__titulo">
+        <svg class="obj__ilus" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M37 38l14 14" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round" />
+          <circle cx="27" cy="27" r="17" fill="#cdeefa" stroke="#1d4f8f" stroke-width="5" />
+          <circle cx="22" cy="27" r="5.5" fill="none" stroke="#e0a20c" stroke-width="3.5" />
+          <path d="M27.5 27H37v4M33 27v3.5" fill="none" stroke="#e0a20c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 17a13 13 0 0 1 8-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+        </svg>
+        <span class="obj__titulo-txt">Objetos perdidos y encontrados</span>
+      </h1>
+      <a routerLink="/crear-aviso" class="obj__crear">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Crear aviso
+      </a>
+    </div>
+
+    <div class="obj__buscar">
+      <label for="buscar" class="sr-only">Buscar un objeto</label>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+      <input id="buscar" type="search" placeholder="Buscar un objeto" [ngModel]="texto()" (ngModelChange)="texto.set($event)" />
+    </div>
+
+    <div class="obj__tabs" role="group" aria-label="Filtrar objetos">
+      @for (f of filtros; track f.texto; let i = $index) {
+        <button type="button" class="obj__tab" [attr.aria-pressed]="i === activo()" (click)="activo.set(i)">{{ f.texto }}</button>
+      }
+    </div>
+
+    @if (lista() === null) {
+      <p class="obj__estado">Cargando objetos…</p>
+    } @else if (visibles().length === 0) {
+      <p class="obj__estado">No hay objetos que coincidan.</p>
+    } @else {
+      <p class="sr-only" aria-live="polite">{{ visibles().length }} {{ visibles().length === 1 ? 'objeto' : 'objetos' }}</p>
+      <div class="obj__rejilla">
+        @for (a of visibles(); track a.id) {
+          <article class="oc" [attr.aria-labelledby]="'oc-' + a.id">
+            <div class="oc__foto">
+              @if (fotos()[a.id]; as url) {
+                <img [src]="url" [alt]="'Foto: ' + a.titulo" loading="lazy" />
+              } @else {
+                <span class="oc__sinfoto">{{ a.fotoRuta ? 'Cargando foto…' : 'Sin foto' }}</span>
+              }
+            </div>
+            <div class="oc__cuerpo">
+              <span class="oc__chip" [class.oc__chip--encontrado]="a.tipo === 'encontrado'">{{ etiqueta(a) }}</span>
+              <h2 class="oc__titulo" [id]="'oc-' + a.id">{{ a.titulo }}</h2>
+              <p class="oc__datos">
+                @if (a.lugar) {
+                  <span class="oc__dato">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2f8f3a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" /></svg>
+                    {{ a.lugar }}
+                  </span>
+                }
+                @if (a.fecha) {
+                  <span class="oc__dato">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f8f3a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+                    {{ fecha(a.fecha) }}
+                  </span>
+                }
+              </p>
+              <a class="oc__ver" [routerLink]="['/avisos', a.id]" [attr.aria-label]="'Ver detalle: ' + a.titulo">
+                Ver detalle
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+    @if (error()) { <p class="aviso-caja aviso-caja--error" role="alert">{{ error() }}</p> }
+  </div>
+</div>

@@ -1,0 +1,175 @@
+.com {
+  min-height: 100dvh;
+  background: #fbf7ec;
+  color: #1d2318;
+}
+
+.com__cuerpo {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 16px 40px;
+}
+
+.com__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #1d2318;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.com__volver:hover {
+  text-decoration: underline;
+}
+
+.com__titulo {
+  margin: 2px 0 14px;
+  color: #2a2a7a;
+  font-family: "Bahnschrift SemiCondensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  font-stretch: condensed;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+
+.com__nuevo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #0f4d1c;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.com__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.com__filtro {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d8d3c2;
+  border-radius: 999px;
+  background: #fff;
+  color: #1d2318;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.com__filtro[aria-pressed="true"] {
+  background: #0f4d1c;
+  border-color: #0f4d1c;
+  color: #fff;
+}
+
+.com__estado {
+  color: #4a5240;
+  font-weight: 600;
+}
+
+.com__lista {
+  display: grid;
+  gap: 18px;
+}
+
+.com__lista--pasados {
+  opacity: 0.85;
+}
+
+.com__sub {
+  margin: 28px 0 12px;
+  color: #2a2a7a;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* ---- Tarjeta de comunicado ---- */
+.ct {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px 18px 18px 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(40, 50, 20, 0.10);
+  overflow: hidden;
+}
+
+.ct::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  background: var(--borde);
+}
+
+.ct__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-txt);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ct__chip app-icono {
+  color: #1f6b2a;
+}
+
+.ct__titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.ct__titulo a {
+  color: var(--titulo);
+  text-decoration: none;
+}
+
+.ct__titulo a:hover {
+  text-decoration: underline;
+}
+
+.ct__dato {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.ct__et {
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: #e3f0cf;
+  font-weight: 700;
+}
+
+.ct__desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}

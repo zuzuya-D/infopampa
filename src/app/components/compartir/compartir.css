@@ -1,0 +1,166 @@
+.comp-dlg {
+  max-width: 760px;
+}
+
+.comp__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dfe3da;
+}
+
+.comp__titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #13321b;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.comp__titulo app-icono {
+  color: #0b3d22;
+}
+
+.comp__cerrar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #3e4a3b;
+  cursor: pointer;
+}
+
+.comp__cerrar:hover {
+  background: #f1f4ed;
+}
+
+.comp__cerrar:focus-visible,
+.comp__btn:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+}
+
+.comp__cuerpo {
+  display: grid;
+  gap: 18px 28px;
+  margin-top: 14px;
+}
+
+@media (min-width: 640px) {
+  .comp__cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.comp__previa {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: #eef0e6;
+}
+
+.comp__previa img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 14px rgba(20, 40, 20, 0.16);
+}
+
+.comp__cargando,
+.comp__error {
+  margin: 0;
+  color: #3e4a3b;
+  text-align: center;
+}
+
+.comp__error {
+  color: #8a1c12;
+}
+
+.comp__lado {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.comp__chip {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #d5ecc4;
+  color: #1d4d16;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.comp__nombre {
+  margin: 8px 0 0;
+  color: #13240f;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.comp__ayuda {
+  margin: 0 0 10px;
+  color: #3e4a3b;
+  line-height: 1.45;
+}
+
+.comp__botones {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.comp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #b9c1b2;
+  border-radius: 6px;
+  background: #fff;
+  color: #13240f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.comp__btn:hover {
+  background: #f1f4ed;
+}
+
+.comp__btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.comp__btn--verde {
+  border-color: #0b3d22;
+  background: #0b3d22;
+  color: #fff;
+}
+
+.comp__btn--verde:hover {
+  background: #0f5130;
+}
+
+.comp__nota {
+  margin: 6px 0 0;
+  color: #5a6455;
+  font-size: 0.85rem;
+}

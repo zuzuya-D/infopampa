@@ -1,0 +1,31 @@
+<article class="aviso" [style.--c]="def().color" [attr.aria-labelledby]="'av-' + a().id">
+  <div class="aviso__foto">
+    @if (fotoUrl(); as url) {
+      <img [src]="url" [alt]="'Foto: ' + a().titulo" loading="lazy" />
+    } @else {
+      <div class="aviso__sinfoto"><app-icono [nombre]="def().icono" [tam]="44" /><span>{{ a().fotoRuta ? 'Cargando foto…' : 'Sin foto' }}</span></div>
+    }
+    <span class="aviso__tipo"><app-icono [nombre]="def().icono" [tam]="16" /> {{ etiqueta() }}</span>
+  </div>
+  <div class="aviso__cuerpo">
+    @if (mostrarEstado()) {
+      <span class="estado" [class]="'estado estado--' + a().estado"><app-icono [nombre]="a().estado" [tam]="16" /> {{ estado() }}</span>
+    }
+    <h3 class="aviso__titulo" [id]="'av-' + a().id">{{ a().titulo }}</h3>
+    <ul class="aviso__datos">
+      @if (precio()) { <li class="aviso__precio"><app-icono nombre="precio" [tam]="18" /> {{ precio() }}</li> }
+      @if (a().fecha) { <li><app-icono nombre="calendario" [tam]="18" /> {{ fecha() }}@if (a().hora) { · {{ hora() }} }</li> }
+      @if (a().lugar) { <li><app-icono nombre="ubicacion" [tam]="18" /> {{ a().lugar }}</li> }
+      <li class="aviso__cel"><app-icono nombre="telefono" [tam]="18" /> <a [href]="'tel:' + a().celular">{{ a().celular }}</a></li>
+    </ul>
+    @if (mostrarEstado() && a().estado === 'rechazado' && a().motivoRechazo) {
+      <p class="aviso__motivo"><strong>Motivo del rechazo:</strong> {{ a().motivoRechazo }}</p>
+    }
+    <div class="aviso__acciones">
+      @if (verDetalle()) {
+        <a class="btn btn-secundario btn-chico" [routerLink]="['/avisos', a().id]"><app-icono nombre="ojo" [tam]="18" /> Ver detalle</a>
+      }
+      <ng-content />
+    </div>
+  </div>
+</article>

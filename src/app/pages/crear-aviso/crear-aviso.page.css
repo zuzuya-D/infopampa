@@ -1,0 +1,141 @@
+.ca {
+  min-height: 100dvh;
+  background: #fbf7ec;
+  color: #1d2318;
+}
+
+.ca__cuerpo {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 16px 40px;
+}
+
+.ca__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #1d2318;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ca__volver:hover {
+  text-decoration: underline;
+}
+
+.ca__titulo {
+  margin: 4px 0 6px;
+  padding-left: 14px;
+  border-left: 3px solid #6aaa2a;
+  color: #2a2a7a;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ca__pregunta {
+  margin: 0 0 16px;
+  color: #0f4d1c;
+  font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+  font-weight: 800;
+}
+
+.ca__grupos {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .ca__grupos {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.ca__grupo {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(40, 50, 20, 0.10);
+  padding: 14px 14px 18px;
+}
+
+.ca__grupo-cab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ca__ilus {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.ca__grupo-cab h2 {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid #c9c4b0;
+  color: #1d2318;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ca__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ca__lista--compacta {
+  gap: 8px;
+}
+
+.ca__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 12px 0 14px;
+  border: 1px solid #c9dcb6;
+  border-radius: 10px;
+  background: #f6f9f0;
+  color: #1d2318;
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca__lista--compacta .ca__opcion {
+  min-height: 44px;
+}
+
+.ca__opcion:hover {
+  background: #e8f2dc;
+  border-color: #9cc27a;
+}
+
+.ca__opcion:focus-visible {
+  outline: 3px solid #1e6b2a;
+  outline-offset: 2px;
+}
+
+.ca__opcion svg {
+  flex: none;
+  color: #1d2318;
+}
+
+.ca__nota {
+  margin: 20px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 0.98rem;
+}

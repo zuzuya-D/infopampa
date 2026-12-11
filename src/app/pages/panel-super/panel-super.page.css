@@ -1,0 +1,57 @@
+.ps__t {
+  background: #fff;
+  border-color: #dfe3da;
+  box-shadow: 0 2px 8px rgba(20, 40, 20, 0.05);
+}
+
+.ps__t:hover {
+  background: #f7f9f4;
+}
+
+.ps__acceder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 150px);
+  min-height: 38px;
+  margin-top: 4px;
+  border-radius: 6px;
+  background: #f5c518;
+  color: #13240f;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ps__fila {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 18px 0 22px;
+  padding: 16px 22px;
+  border: 1px solid #dfe3da;
+  border-radius: 10px;
+  background: #f4f5f1;
+  color: #13321b;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ps__fila span {
+  flex: 1;
+  color: #13240f;
+}
+
+.ps__fila:hover {
+  background: #eef1e9;
+}
+
+.ps__fila:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+.ps__flecha {
+  flex: none;
+}

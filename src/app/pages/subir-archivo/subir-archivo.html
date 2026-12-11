@@ -1,0 +1,61 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <h1 class="pa__titulo">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5" /><path d="M12 12v8M9 15l3-3 3 3" /></svg>
+      Almacenamiento en la nube
+    </h1>
+    <p class="pa__sub">El archivo se guarda en Supabase y su link queda registrado en Firebase.</p>
+
+    <div class="sa__zona">
+      <label for="sa-archivo" class="sa__btn" [class.sa__btn--off]="cargando()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
+        {{ cargando() ? 'Subiendo…' : 'Seleccionar archivo' }}
+      </label>
+      <input id="sa-archivo" class="sr-only" type="file" (change)="subir($event)" [disabled]="cargando()" aria-describedby="sa-ayuda" />
+      <small id="sa-ayuda">Imágenes JPG o PNG, o documentos PDF. Tamaño máximo: 5 MB.</small>
+    </div>
+
+    @if (mensaje()) {
+      <p class="sa__msg" [class.sa__msg--error]="error()" role="status">{{ mensaje() }}</p>
+    }
+
+    @if (url()) {
+      <section class="sa__resultado" aria-labelledby="sa-res">
+        <h2 id="sa-res" class="sa__h2">Archivo almacenado</h2>
+        @if (esImagen()) { <img [src]="url()" alt="Vista previa del archivo subido" class="sa__vista" /> }
+        <label for="sa-url" class="sa__etq">Link guardado en Firebase</label>
+        <input id="sa-url" class="sa__url" [value]="url()" readonly />
+        <a [href]="url()" target="_blank" rel="noopener noreferrer" class="sa__abrir">Abrir archivo</a>
+      </section>
+    }
+
+    <section class="sa__lista" aria-labelledby="sa-reg">
+      <h2 id="sa-reg" class="sa__h2">Links registrados en Firebase</h2>
+      @if (lista() === null) { <p class="sa__vacio">Cargando…</p> }
+      @else if (lista()!.length === 0) { <p class="sa__vacio">Todavía no hay archivos subidos.</p> }
+      @else {
+        <ul>
+          @for (a of lista(); track a.id) {
+            <li class="sa__item">
+              @if (a.tipo.startsWith('image/')) { <img [src]="a.url" alt="" class="sa__mini" loading="lazy" /> }
+              @else { <span class="sa__mini sa__mini--doc" aria-hidden="true">PDF</span> }
+              <span class="sa__info">
+                <strong>{{ a.nombre }}</strong>
+                <small>{{ tamano(a.tamano) }} · {{ fecha(a.creadoEn) }}</small>
+              </span>
+              <a [href]="a.url" target="_blank" rel="noopener noreferrer" class="sa__ver" [attr.aria-label]="'Abrir ' + a.nombre">Abrir</a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</div>

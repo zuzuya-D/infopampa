@@ -1,0 +1,44 @@
+<main class="acceso-fondo">
+  <div class="acceso-card">
+    <figure class="acceso-foto">
+      <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="Vista aérea de {{ comunidad().nombre }}" />
+      <figcaption>
+        <span class="acceso-foto__nombre">{{ comunidad().nombre }}</span>
+        <span class="acceso-foto__lugar"><app-icono nombre="ubicacion" [tam]="20" /> {{ lugar() }}</span>
+      </figcaption>
+    </figure>
+
+    <section class="acceso-panel" aria-labelledby="t-rec">
+      <img class="acceso-logo" src="/img/logo-infopampa.png" alt="InfoPampa" />
+      <h1 id="t-rec" class="acceso-titulo acceso-titulo--centro acceso-titulo--largo">Recupera tu contraseña</h1>
+
+      @if (enviado()) {
+        <div class="aviso-caja aviso-caja--exito" role="status"><app-icono nombre="correo" />
+          <p>Si el correo <strong>{{ correo }}</strong> está registrado, recibirás un enlace para crear una nueva contraseña. Revisa también la carpeta de spam o «Promociones».</p>
+        </div>
+      } @else {
+        <p class="acceso-sub">Escribe el correo con el que te registraste en InfoPampa.</p>
+        <form class="acceso-form" (ngSubmit)="enviar()" novalidate>
+          <div class="acceso-campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" inputmode="email" autocomplete="email"
+              placeholder="nombre@ejemplo.com" [(ngModel)]="correo" [attr.aria-invalid]="intento() && !correo.trim()" />
+            @if (intento() && !correo.trim()) { <p class="acceso-error">Escribe tu correo.</p> }
+          </div>
+          @if (error(); as e) {
+            <div class="aviso-caja aviso-caja--error" role="alert"><app-icono nombre="alerta" /><p>{{ e }}</p></div>
+          }
+          <button class="acceso-btn" type="submit" [disabled]="enviando()">
+            @if (enviando()) { Enviando… } @else { Enviar enlace de recuperación }
+          </button>
+        </form>
+      }
+
+      <a routerLink="/acceso" class="acceso-volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+        <span>Volver al inicio de sesión</span>
+      </a>
+    </section>
+  </div>
+</main>

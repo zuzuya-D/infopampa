@@ -1,0 +1,78 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <div class="pad__cab">
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+      <div>
+        <h1 class="pa__titulo">Panel de administración</h1>
+        <p class="pad__sub">Gestiona la plataforma comunal.</p>
+      </div>
+    </div>
+
+    <div class="pad__tarjetas">
+      <a class="pad__t" routerLink="/gestion/pendientes">
+        @if ((conteos.pendientes() ?? 0) > 0) { <span class="pad__num" [attr.aria-label]="conteos.pendientes() + ' por revisar'">{{ conteos.pendientes() }}</span> }
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 26v12h8l20 12V14L16 26z" /><path d="M16 38l4 14h7l-3-12" /><path d="M46 24l8-6M48 32h9M46 40l8 6" /></svg>
+        <span class="pad__tt">Revisar avisos</span>
+        <span class="pad__flecha" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+      <a class="pad__t" routerLink="/gestion/autoridades">
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v14c0 13-8.6 22.5-20 27-11.4-4.5-20-14-20-27V14z" /><circle cx="32" cy="26" r="6" /><path d="M21 42a11 11 0 0 1 22 0" /></svg>
+        <span class="pad__tt">Gestionar autoridades</span>
+        <span class="pad__flecha" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+      <a class="pad__t" routerLink="/gestion/cuentas">
+        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="20" r="8" /><circle cx="14" cy="26" r="6" /><circle cx="50" cy="26" r="6" /><path d="M18 50v-2a14 14 0 0 1 28 0v2" /><path d="M4 50v-1a10 10 0 0 1 13-9.5M60 50v-1a10 10 0 0 0-13-9.5" /></svg>
+        <span class="pad__tt">Consultar usuarios</span>
+        <span class="pad__flecha" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>
+      </a>
+    </div>
+    <a class="pad__link" routerLink="/gestion/publicados">Ver avisos publicados
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </a>
+
+    <app-push-banner />
+
+    <section class="pad__com" aria-labelledby="pad-com">
+      <div class="pad__com-cab">
+        <h2 id="pad-com">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2" /></svg>
+          Comunicados y actividades
+        </h2>
+        <a class="pa__btn pad__nuevo" routerLink="/gestion/comunicado/nuevo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6v18h7" /><path d="M13 3l5 5v4" /><path d="M13 3v5h5M9 13h4M9 17h3M18 15v6M15 18h6" /></svg>
+          Nuevo comunicado
+        </a>
+      </div>
+
+      @if (lista() === null) { <p class="pad__vacio">Cargando…</p> }
+      @else if (lista()!.length === 0) { <p class="pad__vacio">Todavía no publicaste comunicados.</p> }
+      @else {
+        <ul class="pad__lista">
+          @for (c of lista(); track c.id) {
+            <li class="pad__fila">
+              <a class="pad__info" [routerLink]="['/comunicados', c.id]">
+                <span class="pad__ico" aria-hidden="true"><app-icono [nombre]="def(c.tipo).icono" [tam]="22" /></span>
+                <span>
+                  <strong>{{ c.titulo }}</strong>
+                  <small>{{ fecha(c.fecha) }}@if (c.hora) { · {{ hora(c.hora) }} }</small>
+                </span>
+              </a>
+              <span class="pad__estado" [class.pad__estado--pasado]="c.fecha < hoy">{{ c.fecha < hoy ? 'Realizado' : 'Publicado' }}</span>
+              <button type="button" class="pad__btn pad__btn--wa" (click)="compartir(c)"><app-icono nombre="whatsapp" [tam]="18" /> <span class="pad__oculto-movil">Compartir por</span> WhatsApp</button>
+              <button type="button" class="pad__btn pad__btn--quitar" (click)="eliminar(c)" [attr.aria-label]="'Eliminar ' + c.titulo"><app-icono nombre="eliminar" [tam]="18" /> Eliminar</button>
+            </li>
+          }
+        </ul>
+        @if (total() > 4) { <a class="pad__link pad__link--fin" routerLink="/gestion/mis-comunicados">Ver todos mis comunicados ({{ total() }}) →</a> }
+      }
+    </section>
+  </div>
+</div>

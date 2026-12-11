@@ -1,0 +1,124 @@
+@if (!esHabitante()) {
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <h1 class="pa__titulo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z" /><path d="M4 10h16M8 3v4M16 3v4" /><path d="M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2" /></svg>
+      Agenda de actividades
+    </h1>
+    <p class="pa__sub">{{ esGestion() ? 'Elige una fecha sombreada para consultar sus actividades.' : 'Elige una fecha para abrir la agenda de ese día.' }}</p>
+
+    <div class="ag">
+      <div class="ag__cal">
+        <app-calendario [simple]="true" [leyendaCompleta]="esGestion()" [actividades]="actividades()" [(seleccionado)]="seleccionado" (mesCambiado)="cargarMes($event.y, $event.m)" />
+        @if (auth.puedePublicar()) {
+          <a class="ag__nuevo" routerLink="/gestion/comunicado/nuevo" [queryParams]="{ fecha: seleccionado() }">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Nuevo comunicado para este día
+          </a>
+        }
+      </div>
+
+      <section class="ag__dia" aria-live="polite" [attr.aria-busy]="cargando()" aria-labelledby="ag-t">
+        <div class="ag__cab">
+          <h2 id="ag-t">{{ tituloDiaMay() }}</h2>
+          @if (!cargando()) { <span>{{ delDia().length }} {{ delDia().length === 1 ? 'actividad' : 'actividades' }}</span> }
+        </div>
+        @if (cargando()) { <p class="ag__vacio">Cargando actividades…</p> }
+        @else if (delDia().length === 0) { <p class="ag__vacio">No hay actividades para este día.</p> }
+        @else {
+          <ul class="ag__lista">
+            @for (c of delDia(); track c.id) {
+              <li class="ag__item">
+                <a class="ag__enlace" [routerLink]="['/comunicados', c.id]">
+                  <span class="ag__tipo"><app-icono [nombre]="def(c.tipo).icono" [tam]="18" /> {{ def(c.tipo).nombre }} <span aria-hidden="true">·</span> {{ hora(c.hora) || 'Todo el día' }}</span>
+                  <strong class="ag__titulo">{{ c.titulo }}</strong>
+                </a>
+                <div class="ag__pie">
+                  <span class="ag__lugar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                    {{ c.lugar || 'Sin lugar indicado' }}
+                  </span>
+                  <button type="button" class="ag__wa" (click)="compartir(c)"><app-icono nombre="whatsapp" [tam]="18" /> Compartir por WhatsApp</button>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="calp">
+  @if (esHabitante()) { <app-barra-habitante activa="inicio" /> }
+
+  <div class="calp__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="calp__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+
+    <h1 class="calp__titulo">
+      <svg class="calp__ilus" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="8" y="12" width="48" height="44" rx="7" fill="#fff" stroke="#2f8f3a" stroke-width="3" />
+        <path d="M8 19a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7H8z" fill="#2f8f3a" />
+        <rect x="18" y="6" width="5" height="12" rx="2.5" fill="#1f4d12" />
+        <rect x="41" y="6" width="5" height="12" rx="2.5" fill="#1f4d12" />
+        <g fill="#f5b819"><rect x="15" y="32" width="8" height="7" rx="1.5" /><rect x="28" y="32" width="8" height="7" rx="1.5" /><rect x="15" y="43" width="8" height="7" rx="1.5" /></g>
+        <rect x="28" y="43" width="8" height="7" rx="1.5" fill="#6aaa2a" />
+        <rect x="41" y="32" width="8" height="7" rx="1.5" fill="#d7193a" />
+        <rect x="41" y="43" width="8" height="7" rx="1.5" fill="#4fb8d8" />
+      </svg>
+      {{ auth.puedePublicar() ? 'Agenda comunal' : 'Calendario comunal' }}
+    </h1>
+
+    <app-calendario [actividades]="actividades()" [(seleccionado)]="seleccionado" (mesCambiado)="cargarMes($event.y, $event.m)" />
+
+    @if (auth.puedePublicar()) {
+      <a class="calp__nuevo" routerLink="/gestion/comunicado/nuevo" [queryParams]="{ fecha: seleccionado() }"><app-icono nombre="mas" [tam]="20" /> Nuevo comunicado para este día</a>
+    }
+
+    <section class="calp__dia" aria-live="polite" [attr.aria-busy]="cargando()" aria-labelledby="t-dia">
+      <div class="calp__dia-cab">
+        <h2 id="t-dia">{{ tituloDia() }}</h2>
+        @if (!cargando() && delDia().length) {
+          <span class="calp__cuenta">{{ delDia().length }} {{ delDia().length === 1 ? 'actividad' : 'actividades' }}</span>
+        }
+      </div>
+
+      @if (cargando()) { <p class="calp__estado">Cargando actividades…</p> }
+      @else if (delDia().length === 0) { <p class="calp__estado">No hay actividades para este día.</p> }
+      @else {
+        <div class="calp__lista">
+          @for (c of delDia(); track c.id) {
+            <a class="fila" [routerLink]="['/comunicados', c.id]" [style.--borde]="estilo(c.tipo).borde"
+              [style.--titulo]="estilo(c.tipo).titulo" [style.--chip]="estilo(c.tipo).chip" [style.--chip-txt]="estilo(c.tipo).chipTxt">
+              <span class="fila__hora">{{ hora(c.hora) || 'Todo el día' }}</span>
+              <span class="fila__principal">
+                <span class="fila__chip"><app-icono [nombre]="def(c.tipo).icono" [tam]="18" /> {{ def(c.tipo).nombre }}</span>
+                <strong class="fila__titulo">{{ c.titulo }}</strong>
+              </span>
+              @if (c.lugar) {
+                <span class="fila__lugar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4caf2a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" /></svg>
+                  {{ c.lugar }}
+                </span>
+              }
+              <svg class="fila__flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </a>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</div>
+}

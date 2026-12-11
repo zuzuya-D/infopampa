@@ -1,0 +1,39 @@
+<dialog #dlg class="dialogo dialogo--ancho comp-dlg" (cancel)="cerrar(); $event.preventDefault()" aria-labelledby="comp-titulo">
+  @if (svc.compartir(); as d) {
+    <div class="comp">
+      <div class="comp__cab">
+        <h2 id="comp-titulo" class="comp__titulo"><app-icono nombre="whatsapp" [tam]="22" /> Compartir cartilla</h2>
+        <button type="button" class="comp__cerrar" (click)="cerrar()" aria-label="Cerrar"><app-icono nombre="x" [tam]="20" /></button>
+      </div>
+      <div class="comp__cuerpo">
+        <div class="comp__previa" [attr.aria-busy]="generando()">
+          @if (generando()) { <p class="comp__cargando">Generando la cartilla…</p> }
+          @if (url(); as u) { <img [src]="u" [alt]="'Cartilla: ' + d.titulo" /> }
+          @if (error(); as e) { <p class="comp__error" role="alert">{{ e }}</p> }
+        </div>
+        <div class="comp__lado">
+          <span class="comp__chip">{{ d.estado }}</span>
+          <h3 class="comp__nombre">{{ d.nombreCartilla }}</h3>
+          <p class="comp__ayuda">
+            @if (puedeCompartirArchivo()) { Elige WhatsApp y luego el contacto o grupo que recibirá la imagen. }
+            @else { Descarga la imagen y adjúntala en WhatsApp (clip › Galería o Documento), o envía solo el texto. }
+          </p>
+          <div class="comp__botones">
+            @if (puedeCompartirArchivo()) {
+              <button type="button" class="comp__btn comp__btn--verde" (click)="compartirImagen()" [disabled]="!url()">
+                <app-icono nombre="whatsapp" [tam]="20" /> Compartir imagen
+              </button>
+            }
+            <button type="button" class="comp__btn" [class.comp__btn--verde]="!puedeCompartirArchivo()" (click)="descargar()" [disabled]="!url()">
+              <app-icono nombre="descargar" [tam]="20" /> Descargar imagen
+            </button>
+            <button type="button" class="comp__btn" (click)="enviarTexto()">
+              <app-icono nombre="texto" [tam]="20" /> Enviar solo texto
+            </button>
+          </div>
+          <p class="comp__nota">La versión de texto incluye los datos principales y consume menos datos.</p>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>

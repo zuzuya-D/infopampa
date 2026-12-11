@@ -1,0 +1,3 @@
+# La función usa la identidad de Firebase (no la de Supabase), por eso no exige JWT de Supabase.
+[functions.infopampa-api]
+verify_jwt = false

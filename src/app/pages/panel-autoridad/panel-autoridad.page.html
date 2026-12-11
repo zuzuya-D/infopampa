@@ -1,0 +1,67 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil (autoridad)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      Autoridad
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <h1 class="pa__titulo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2" /><rect x="8" y="2.5" width="8" height="3.5" rx="1" /><path d="M9 13.5l2 2 4-4.5" /></svg>
+      Panel de autoridad
+    </h1>
+    <p class="pa__sub">Convocatorias y avisos de la comunidad de {{ comunidad().nombre }}.</p>
+
+    <div class="pa__acciones">
+      <a class="pa__btn" routerLink="/gestion/comunicado/nuevo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6v18h7" /><path d="M13 3l5 5v4" /><path d="M13 3v5h5M9 13h4M9 17h3M18 15v6M15 18h6" /></svg>
+        Nuevo comunicado
+      </a>
+      <a class="pa__btn" routerLink="/gestion/pendientes">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2" /><rect x="8" y="2.5" width="8" height="3.5" rx="1" /><path d="M9 13.5l2 2 4-4.5" /></svg>
+        Revisar avisos
+        @if ((conteos.pendientes() ?? 0) > 0) { <span class="pa__num" [attr.aria-label]="conteos.pendientes() + ' por revisar'">{{ conteos.pendientes() }}</span> }
+      </a>
+    </div>
+
+    <app-push-banner />
+
+    <section class="pa__prox" aria-labelledby="t-prox">
+      <div class="pa__prox-cab">
+        <h2 id="t-prox">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v14H4z" /><path d="M4 10h16M8 3v4M16 3v4M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2" /></svg>
+          Próximas actividades
+        </h2>
+        <span class="pa__hoy">{{ hoyTxt }}</span>
+      </div>
+
+      @if (proximas() === null) {
+        <p class="pa__estado">Cargando actividades…</p>
+      } @else if (proximas()!.length === 0) {
+        <p class="pa__estado">No hay actividades programadas. <a routerLink="/gestion/comunicado/nuevo">Publica un comunicado</a>.</p>
+      } @else {
+        <ul class="pa__lista">
+          @for (c of proximas(); track c.id) {
+            <li>
+              <a class="act" [routerLink]="['/comunicados', c.id]">
+                <span class="act__icono" aria-hidden="true"><app-icono [nombre]="def(c.tipo).icono" [tam]="22" /></span>
+                <span class="act__txt">
+                  <small>{{ def(c.tipo).nombre }}@if (c.fecha !== hoy) { · {{ fecha(c.fecha) }} }</small>
+                  <strong>{{ c.titulo }}</strong>
+                </span>
+                <span class="act__cuando">
+                  <strong>{{ hora(c.hora) || 'Todo el día' }}</strong>
+                  <small>{{ c.lugar }}</small>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+        <a class="pa__vermas" routerLink="/calendario">Ver la agenda completa →</a>
+      }
+      <a class="pa__vermas pa__vermas--sec" routerLink="/gestion/mis-comunicados">Mis comunicados publicados (editar o retirar) →</a>
+    </section>
+  </div>
+</div>

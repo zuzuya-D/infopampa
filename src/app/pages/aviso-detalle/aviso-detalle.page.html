@@ -1,0 +1,50 @@
+<app-encabezado titulo="Detalle del aviso" [compacto]="true" [atras]="volver()" />
+<div class="contenedor pagina det">
+  @if (a() === undefined) { <p class="cargando">Cargando…</p> }
+  @else if (a() === null) {
+    <div class="vacio"><app-icono nombre="info" [tam]="40" />
+      <p>Este aviso no está disponible: fue retirado o aún no ha sido aprobado.</p>
+      <a class="btn btn-primario" [routerLink]="auth.rutaPanel()">Volver al inicio</a></div>
+  } @else {
+    @let av = a()!;
+    <article class="det__tarjeta" [style.--c]="def()!.color">
+      <div class="det__foto">
+        @if (foto(); as u) { <img [src]="u" [alt]="'Foto: ' + av.titulo" /> }
+        @else { <div class="det__sinfoto"><app-icono [nombre]="def()!.icono" [tam]="64" /><span>{{ av.fotoRuta ? 'Cargando foto…' : 'Sin foto' }}</span></div> }
+      </div>
+      <div class="det__cuerpo">
+        <div class="det__chips">
+          <span class="det__tipo"><app-icono [nombre]="def()!.icono" [tam]="18" /> {{ etiqueta() }}</span>
+          @if (esAutor() || auth.puedeRevisar()) { <span [class]="'estado estado--' + av.estado"><app-icono [nombre]="av.estado" [tam]="16" /> {{ estado() }}</span> }
+        </div>
+        <h2 class="det__titulo">{{ av.titulo }}</h2>
+        @if (av.estado === 'rechazado' && av.motivoRechazo && (esAutor() || auth.puedeRevisar())) {
+          <div class="aviso-caja aviso-caja--error"><app-icono nombre="rechazado" /><p><strong>Motivo del rechazo:</strong> {{ av.motivoRechazo }}</p></div>
+        }
+        <dl class="ficha">
+          @if (av.precio !== null) { <div><dt>{{ def()!.etiquetaPrecio }}</dt><dd class="det__precio">{{ f.formatoSoles(av.precio) }}</dd></div> }
+          @if (av.fecha) { <div><dt>{{ def()!.etiquetaFecha }}</dt><dd>{{ f.fechaLarga(av.fecha) }}</dd></div> }
+          @if (av.hora) { <div><dt>Hora aproximada</dt><dd>{{ f.horaLegible(av.hora) }}</dd></div> }
+          @if (av.lugar) { <div><dt>{{ def()!.etiquetaLugar }}</dt><dd>{{ av.lugar }}</dd></div> }
+          <div><dt>Celular de contacto</dt><dd><a [href]="'tel:' + av.celular">{{ av.celular }}</a></dd></div>
+          <div><dt>Publicado por</dt><dd>{{ av.autorNombre }}</dd></div>
+          @if (av.revisadoEn && (esAutor() || auth.puedeRevisar())) { <div><dt>Revisado</dt><dd>{{ f.momentoLima(av.revisadoEn) }} · {{ av.revisadoPorNombre }}</dd></div> }
+        </dl>
+        <h3 class="det__sub">Descripción</h3>
+        <p class="det__desc">{{ av.descripcion }}</p>
+        <div class="botones">
+          <a class="btn btn-primario" [href]="'tel:' + av.celular"><app-icono nombre="telefono" /> Llamar</a>
+          @if (!esAutor()) { <a class="btn btn-secundario" [href]="wa()" target="_blank" rel="noopener"><app-icono nombre="whatsapp" /> Escribir por WhatsApp</a> }
+          @if (av.estado === 'aprobado') { <button type="button" class="btn btn-whatsapp" (click)="compartir()"><app-icono nombre="whatsapp" /> Compartir por WhatsApp</button> }
+          @if (av.estado === 'pendiente' && auth.puedeRevisar()) {
+            <button type="button" class="btn btn-verde" (click)="aprobar()"><app-icono nombre="check" /> Aprobar</button>
+            <button type="button" class="btn btn-borde-peligro" (click)="rechazar()"><app-icono nombre="x" /> Rechazar</button>
+          }
+          @if (esAutor() || (auth.esGestion() && av.estado === 'aprobado')) {
+            <button type="button" class="btn btn-borde-peligro" (click)="eliminar()"><app-icono nombre="eliminar" /> {{ esAutor() ? 'Eliminar mi aviso' : 'Retirar aviso' }}</button>
+          }
+        </div>
+      </div>
+    </article>
+  }
+</div>

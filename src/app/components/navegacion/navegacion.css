@@ -1,0 +1,87 @@
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: #fff;
+  border-top: 1px solid var(--borde);
+  box-shadow: 0 -4px 18px rgba(16, 38, 70, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav__lista {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 760px;
+}
+
+.nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 2px;
+  color: var(--texto-2);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.nav__item--activo {
+  color: var(--azul-osc);
+}
+
+.nav__item--activo app-icono {
+  background: var(--azul-claro);
+  border-radius: 999px;
+  padding: 2px 14px;
+}
+
+@media (min-width: 900px) {
+  .nav {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .nav__lista {
+    max-width: 1100px;
+    display: flex;
+    gap: 6px;
+    padding: 6px 16px;
+  }
+  .nav__item {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  .nav__item:hover {
+    background: var(--fondo);
+  }
+  .nav__item--activo {
+    background: var(--azul-claro);
+  }
+  .nav__item--activo app-icono {
+    padding: 0;
+    background: none;
+  }
+}
+
+/* La autoridad usa el menú lateral en pantallas anchas. */
+@media (min-width: 900px) {
+  .nav--solo-movil {
+    display: none;
+  }
+}

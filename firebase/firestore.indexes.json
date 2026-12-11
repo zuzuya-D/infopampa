@@ -1,0 +1,19 @@
+{
+  "indexes": [
+    { "collectionGroup": "avisos", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "estado", "order": "ASCENDING" }, { "fieldPath": "categoria", "order": "ASCENDING" }, { "fieldPath": "revisadoEn", "order": "DESCENDING" } ] },
+    { "collectionGroup": "avisos", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "estado", "order": "ASCENDING" }, { "fieldPath": "revisadoEn", "order": "DESCENDING" } ] },
+    { "collectionGroup": "avisos", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "estado", "order": "ASCENDING" }, { "fieldPath": "creadoEn", "order": "ASCENDING" } ] },
+    { "collectionGroup": "avisos", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "autorUid", "order": "ASCENDING" }, { "fieldPath": "creadoEn", "order": "DESCENDING" } ] },
+    { "collectionGroup": "comunicados", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "fecha", "order": "DESCENDING" }, { "fieldPath": "hora", "order": "ASCENDING" } ] },
+    { "collectionGroup": "comunicados", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "fecha", "order": "ASCENDING" }, { "fieldPath": "hora", "order": "ASCENDING" } ] },
+    { "collectionGroup": "comunicados", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "autorUid", "order": "ASCENDING" }, { "fieldPath": "fecha", "order": "DESCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}

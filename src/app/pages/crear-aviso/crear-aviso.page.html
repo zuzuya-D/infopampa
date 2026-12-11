@@ -1,0 +1,62 @@
+<div class="ca">
+  @if (esHabitante()) { <app-barra-habitante activa="inicio" /> }
+
+  <div class="ca__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="ca__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+    <h1 class="ca__titulo">Crear aviso</h1>
+    <p class="ca__pregunta">¿Qué quieres anunciar?</p>
+
+    <div class="ca__grupos">
+      <section class="ca__grupo" aria-labelledby="g-obj">
+        <div class="ca__grupo-cab">
+          <svg class="ca__ilus" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M37 38l14 14" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round" />
+            <circle cx="27" cy="27" r="17" fill="#cdeefa" stroke="#1d4f8f" stroke-width="5" />
+            <circle cx="22" cy="27" r="5.5" fill="none" stroke="#e0a20c" stroke-width="3.5" />
+            <path d="M27.5 27H37v4M33 27v3.5" fill="none" stroke="#e0a20c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17 17a13 13 0 0 1 8-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+          </svg>
+          <h2 id="g-obj">Objetos perdidos y encontrados</h2>
+        </div>
+        <ul class="ca__lista">
+          @for (o of objetos; track o.tipo) {
+            <li><a class="ca__opcion" [routerLink]="['/crear-aviso', o.tipo]">{{ o.texto }}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>
+          }
+        </ul>
+      </section>
+
+      <section class="ca__grupo" aria-labelledby="g-anu">
+        <div class="ca__grupo-cab">
+          <svg class="ca__ilus" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="13" y="22" width="3.5" height="20" fill="#7a4a1e" />
+            <rect x="47.5" y="22" width="3.5" height="20" fill="#7a4a1e" />
+            <path d="M10 14h44l3 10H7z" fill="#2f8f3a" />
+            <path d="M17.3 14h7.3l-1.2 10h-8.6zM31.9 14h7.3l1.4 10h-8.6z" fill="#fff" />
+            <path d="M7 24h50v2a5 5 0 0 1-5 5h-1a5 5 0 0 1-4-2 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-4 2h-1a5 5 0 0 1-5-5z" fill="#1f6b2a" />
+            <circle cx="22" cy="40" r="4.5" fill="#d7193a" /><circle cx="30" cy="38.5" r="4.5" fill="#f5b819" />
+            <circle cx="38" cy="40" r="4.5" fill="#e8742a" /><circle cx="44" cy="38" r="3.5" fill="#6fb33a" />
+            <path d="M11 41h42l-3 13H14z" fill="#b8742f" />
+            <path d="M13 46h38M14.5 50h35" stroke="#8a5222" stroke-width="2" />
+          </svg>
+          <h2 id="g-anu">Anuncio y ofrezco</h2>
+        </div>
+        <ul class="ca__lista ca__lista--compacta">
+          @for (o of anuncios; track o.tipo) {
+            <li><a class="ca__opcion" [routerLink]="['/crear-aviso', o.tipo]">{{ o.texto }}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <p class="ca__nota">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f6b2a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+      Una autoridad o un administrador revisará tu aviso antes de publicarlo.
+    </p>
+  </div>
+</div>

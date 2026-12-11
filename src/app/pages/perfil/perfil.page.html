@@ -1,0 +1,95 @@
+<div class="pf">
+  @if (esHabitante()) { <app-barra-habitante activa="perfil" /> }
+
+  <div class="pf__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="pf__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+
+    <h1 class="pf__titulo">
+      <svg class="pf__ilus" viewBox="0 0 24 24" fill="none" stroke="#8a6a3a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4.2" /><path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21z" /></svg>
+      <span class="pf__titulo-txt">Mi perfil</span>
+    </h1>
+
+    @if (auth.perfil(); as p) {
+      <section class="pf__card" aria-labelledby="pf-nombre">
+        <div class="pf__cab">
+          <span class="pf__avatar" aria-hidden="true">{{ iniciales() }}</span>
+          <div class="pf__quien">
+            <h2 id="pf-nombre">{{ p.nombreCompleto }}</h2>
+            <span class="pf__rol">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20c.8-3.7 3.8-5.8 7.5-5.8s6.7 2.1 7.5 5.8z" /></svg>
+              {{ etiquetaRol[auth.rol()!] }}
+            </span>
+          </div>
+        </div>
+
+        @if (!editando()) {
+          <dl class="pf__datos">
+            <div class="pf__fila">
+              <dt>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6a3a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+                Nombre y apellidos
+              </dt>
+              <dd>{{ p.nombreCompleto }}</dd>
+            </div>
+            <div class="pf__fila">
+              <dt>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6a3a" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="M3.5 6.5l8.5 7 8.5-7" /></svg>
+                Correo electrónico
+              </dt>
+              <dd>{{ p.correo }}</dd>
+            </div>
+            <div class="pf__fila">
+              <dt>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a6a3a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
+                Celular de contacto
+              </dt>
+              <dd>{{ p.celular ? celular(p.celular) : 'Sin registrar' }}</dd>
+            </div>
+          </dl>
+          <button type="button" class="pf__btn" (click)="editar()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+            Editar perfil
+          </button>
+        } @else {
+          <form class="pf__form" (ngSubmit)="guardar()" novalidate>
+            <div class="pf__dos">
+              <div class="pf__campo"><label for="pn">Nombre</label>
+                <input id="pn" name="pn" autocomplete="given-name" [(ngModel)]="d.nombre" [attr.aria-invalid]="intento() && !d.nombre.trim()" />
+                @if (intento() && !d.nombre.trim()) { <p class="pf__error">Escribe tu nombre.</p> }</div>
+              <div class="pf__campo"><label for="pa">Apellidos</label>
+                <input id="pa" name="pa" autocomplete="family-name" [(ngModel)]="d.apellidos" [attr.aria-invalid]="intento() && !d.apellidos.trim()" />
+                @if (intento() && !d.apellidos.trim()) { <p class="pf__error">Escribe tus apellidos.</p> }</div>
+            </div>
+            <div class="pf__campo"><label for="pc">Celular de contacto <em>(opcional)</em></label>
+              <input id="pc" name="pc" type="tel" inputmode="numeric" maxlength="11" placeholder="9XX XXX XXX" [(ngModel)]="d.celular" [attr.aria-invalid]="intento() && celularMal()" />
+              @if (intento() && celularMal()) { <p class="pf__error">Escribe 9 dígitos que empiecen con 9.</p> }</div>
+            <p class="pf__ayuda">El correo y el cargo no se cambian desde aquí.</p>
+            <div class="pf__botones">
+              <button type="submit" class="pf__btn" [disabled]="guardando()">@if (guardando()) { Guardando… } @else { Guardar }</button>
+              <button type="button" class="pf__btn pf__btn--sec" (click)="editando.set(false)">Cancelar</button>
+            </div>
+          </form>
+        }
+      </section>
+
+      <div class="pf__enlaces">
+        <button type="button" class="pf__enlace" (click)="restablecer()" [disabled]="enviandoClave()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 15v2" /></svg>
+          @if (enviandoClave()) { Enviando enlace… } @else { Restablecer contraseña }
+        </button>
+        <span class="pf__sep" aria-hidden="true"></span>
+        <button type="button" class="pf__enlace" (click)="salir()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M14 8l4 4-4 4M18 12H9" /></svg>
+          Cerrar sesión
+        </button>
+      </div>
+
+      <app-push-banner />
+    }
+  </div>
+</div>

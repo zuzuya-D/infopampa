@@ -1,0 +1,142 @@
+.enc {
+  background-size: cover;
+  background-position: center 45%;
+  color: #fff;
+  position: relative;
+}
+
+.enc--pano {
+  background-position: 38% 52%;
+}
+
+.enc__velo {
+  background: linear-gradient(180deg, rgba(8, 28, 58, 0.78) 0%, rgba(8, 28, 58, 0.45) 45%, rgba(8, 28, 58, 0.82) 100%);
+  padding-bottom: 28px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+}
+
+.enc--pano .enc__velo {
+  background: linear-gradient(180deg, rgba(11, 63, 128, 0.82) 0%, rgba(11, 63, 128, 0.35) 50%, rgba(11, 30, 60, 0.85) 100%);
+}
+
+.enc--compacto .enc__velo {
+  min-height: 170px;
+  padding-bottom: 20px;
+}
+
+.enc__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.enc__marca {
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.enc__acciones {
+  display: flex;
+  gap: 4px;
+}
+
+.enc__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.enc__btn:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.enc__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #d7193a;
+  color: #fff;
+  border-radius: 999px;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  padding: 0 5px;
+  border: 2px solid #fff;
+}
+
+@media (max-width: 599px) {
+  .enc__btn-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .enc__btn {
+    padding: 0 10px;
+  }
+}
+.enc__texto {
+  margin-top: auto;
+}
+
+.enc__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px;
+  padding-right: 10px;
+  border-radius: 10px;
+}
+
+.enc__cargo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 6px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.enc__titulo {
+  margin: 4px 0 2px;
+  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.enc__sub {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  opacity: 0.95;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  max-width: 60ch;
+}

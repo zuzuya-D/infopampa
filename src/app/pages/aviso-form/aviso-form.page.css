@@ -1,0 +1,273 @@
+.af {
+  min-height: 100dvh;
+  background: #fbf7ec;
+  color: #1d2318;
+}
+
+.af__cuerpo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 16px 40px;
+}
+
+.af__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #1d2318;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.af__volver:hover {
+  text-decoration: underline;
+}
+
+.af__titulo {
+  margin: 4px 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid #6aaa2a;
+  color: #2a2a7a;
+  font-size: clamp(1.7rem, 4.8vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.af__estado {
+  font-weight: 600;
+}
+
+.af__card {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(40, 50, 20, 0.10);
+}
+
+.af__campo {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.af__campo label,
+.af__campo legend {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.af__campo em {
+  margin-left: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.af__req {
+  color: #1d2318;
+}
+
+.af__campo input:not([type="file"]),
+.af__campo textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #8fbf6a;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;
+  color: #1d2318;
+  box-sizing: border-box;
+}
+
+.af__campo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.af__campo input:focus,
+.af__campo textarea:focus {
+  outline: none;
+  border-color: #1e6b2a;
+  box-shadow: 0 0 0 3px rgba(30, 107, 42, 0.18);
+}
+
+.af__campo [aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.af__error {
+  margin: 0;
+  color: #c62828;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.af__fila {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .af__fila {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+  }
+}
+
+.af__campo--ancho {
+  grid-column: 1 / -1;
+}
+
+/* ---- Foto ---- */
+.af__foto {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.af__foto legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.af__foto-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.af__previa {
+  width: 160px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.af__foto-acc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.af__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #8fbf6a;
+  border-radius: 8px;
+  background: #eef6e4;
+  color: #1d2318;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.af__pill:hover {
+  background: #e0efcf;
+}
+
+.af__pill:focus-within {
+  outline: 3px solid #1e6b2a;
+  outline-offset: 2px;
+}
+
+.af__pill--grande {
+  min-height: 48px;
+  padding: 0 18px;
+}
+
+.af__quitar {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #a12020;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---- Pie y botones ---- */
+.af__pie {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 4px;
+}
+
+.af__pie p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.af__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #0f6b1f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.af__btn:hover:not(:disabled) {
+  background: #0b5418;
+}
+
+.af__btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.af__btn--sec {
+  background: #fff;
+  color: #0f4d1c;
+  border: 1px solid #8fbf6a;
+}
+
+.af__btn--sec:hover:not(:disabled) {
+  background: #eef6e4;
+}
+
+.af__enviar {
+  min-width: 220px;
+}
+
+.af__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.af__listo {
+  justify-items: center;
+  text-align: center;
+}
+
+.af__listo h2 {
+  margin: 0;
+  color: #0f4d1c;
+}
+
+.af__listo p {
+  margin: 0;
+  max-width: 560px;
+}

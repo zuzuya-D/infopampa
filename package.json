@@ -1,0 +1,58 @@
+{
+  "name": "infopampa",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 127.0.0.1",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:reglas": "firebase emulators:exec --only firestore --project demo-infopampa \"npm --prefix pruebas test\"",
+    "emuladores": "firebase emulators:start --only auth,firestore --project infopampa-d8e18",
+    "sembrar": "node scripts/sembrar-emulador.mjs",
+    "local": "concurrently --kill-others-on-fail -n emuladores,datos,app -c green,yellow,cyan \"npm run emuladores\" \"wait-on -t 120000 tcp:127.0.0.1:9099 tcp:127.0.0.1:8080 && npm run sembrar\" \"wait-on -t 120000 tcp:127.0.0.1:8080 && npm start\"",
+    "carpetas-supabase": "node scripts/crear-carpetas-supabase.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@angular/router": "^20.3.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "firebase": "^13.4.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.43",
+    "@angular/cli": "^20.3.43",
+    "@angular/compiler-cli": "^20.3.0",
+    "@angular/language-service": "^20.3.36",
+    "@types/jasmine": "~5.1.0",
+    "concurrently": "^10.1.0",
+    "jasmine-core": "~5.9.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.9.2",
+    "wait-on": "^9.5.1"
+  }
+}

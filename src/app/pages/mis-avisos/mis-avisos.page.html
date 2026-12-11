@@ -1,0 +1,86 @@
+<div class="ma">
+  @if (esHabitante()) { <app-barra-habitante activa="mis-avisos" /> }
+
+  <div class="ma__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="ma__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+
+    <h1 class="ma__titulo">
+      <svg class="ma__ilus" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="12" y="10" width="40" height="50" rx="5" fill="#d9a35b" stroke="#8a5a2b" stroke-width="2.5" />
+        <rect x="17" y="16" width="30" height="39" rx="2" fill="#fff" />
+        <rect x="24" y="6" width="16" height="9" rx="3" fill="#5b6470" />
+        <g fill="none" stroke="#2f8f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 24l2.5 2.5 4-4.5" /><path d="M20.5 34l2.5 2.5 4-4.5" /><path d="M20.5 44l2.5 2.5 4-4.5" />
+        </g>
+        <g stroke="#5b6470" stroke-width="2.6" stroke-linecap="round"><path d="M31 25h12M31 35h12M31 45h12" /></g>
+      </svg>
+      <span class="ma__titulo-txt">Mis avisos</span>
+    </h1>
+
+    <div class="ma__tabs" role="group" aria-label="Filtrar por estado">
+      @for (f of filtros; track f.texto) {
+        <button type="button" class="ma__tab" [attr.aria-pressed]="filtro() === f.valor" (click)="filtro.set(f.valor)"
+          [attr.aria-label]="f.texto + ', ' + cuenta(f.valor)">{{ f.texto }}</button>
+      }
+    </div>
+
+    @if (lista() === null) {
+      <p class="ma__estado">Cargando tus avisos…</p>
+    } @else if (visibles().length === 0) {
+      <div class="ma__vacio">
+        <p>No tienes avisos en esta lista.</p>
+        <a class="ma__crear" routerLink="/crear-aviso">+ Crear aviso</a>
+      </div>
+    } @else {
+      <ul class="ma__lista">
+        @for (a of visibles(); track a.id) {
+          <li class="fa">
+            <div class="fa__foto">
+              @if (fotos()[a.id]; as url) { <img [src]="url" [alt]="'Foto: ' + a.titulo" loading="lazy" /> }
+              @else { <span>{{ a.fotoRuta ? 'Cargando…' : 'Sin foto' }}</span> }
+            </div>
+
+            <div class="fa__info">
+              <span class="fa__chip" [class]="'fa__chip fa__chip--' + a.tipo">{{ tipoTxt(a) }}</span>
+              <h2 class="fa__titulo">{{ a.titulo }}</h2>
+              <p class="fa__fecha">Enviado el {{ enviado(a) }}</p>
+              @if (a.estado === 'rechazado' && a.motivoRechazo) {
+                <p class="fa__motivo"><strong>Motivo:</strong> {{ a.motivoRechazo }}</p>
+              }
+            </div>
+
+            <span class="fa__estado" [class]="'fa__estado fa__estado--' + a.estado">
+              @switch (a.estado) {
+                @case ('pendiente') {
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                }
+                @case ('aprobado') {
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.8 2.8L16.5 9" /></svg>
+                }
+                @case ('rechazado') {
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></svg>
+                }
+              }
+              {{ estadoTxt(a) }}
+            </span>
+
+            <div class="fa__acciones">
+              <a class="fa__ver" [routerLink]="['/avisos', a.id]" [attr.aria-label]="'Ver detalle: ' + a.titulo">
+                Ver detalle
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              </a>
+              <button type="button" class="fa__eliminar" (click)="eliminar(a)" [attr.aria-label]="'Eliminar aviso: ' + a.titulo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg>
+                Eliminar aviso
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

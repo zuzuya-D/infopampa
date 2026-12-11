@@ -1,0 +1,133 @@
+<div class="af">
+  @if (esHabitante()) { <app-barra-habitante activa="inicio" /> }
+
+  <div class="af__cuerpo">
+    <a routerLink="/crear-aviso" class="af__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Cambiar tipo de aviso
+    </a>
+
+    @if (!valido()) {
+      <h1 class="af__titulo">Crear aviso</h1>
+      <p class="af__estado">Ese tipo de aviso no existe. <a routerLink="/crear-aviso">Elige un tipo</a>.</p>
+    } @else {
+      <h1 class="af__titulo">{{ titulo() }}</h1>
+
+      @if (paso() === 'listo') {
+        <section class="af__card af__listo" role="status">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1f6b2a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          <h2>Tu aviso se envió a revisión</h2>
+          <p>«{{ d.titulo }}» está <strong>pendiente</strong>. Cuando una autoridad o un administrador lo apruebe aparecerá en su sección; si lo rechaza, verás el motivo en «Mis avisos».</p>
+          <div class="af__botones">
+            <a class="af__btn" routerLink="/mis-avisos">Ver mis avisos</a>
+            <a class="af__btn af__btn--sec" [routerLink]="auth.rutaPanel()">Volver al inicio</a>
+          </div>
+        </section>
+      } @else {
+        <form class="af__card" (ngSubmit)="enviar()" novalidate>
+          <div class="af__campo">
+            <label for="titulo">Título del aviso <span class="af__req" aria-hidden="true">*</span> <em>Hasta {{ MAX_TIT }} palabras</em></label>
+            <input id="titulo" name="titulo" [(ngModel)]="d.titulo" [placeholder]="'Ej.: ' + def().ejemploTitulo" maxlength="90"
+              [attr.aria-invalid]="intento() && !!errores().titulo" aria-describedby="titulo-cont" />
+            @if (palabrasTitulo() > MAX_TIT) {
+              <p id="titulo-cont" class="af__error">Llevas {{ palabrasTitulo() }} palabras; usa hasta {{ MAX_TIT }}.</p>
+            } @else if (intento() && errores().titulo) { <p class="af__error">{{ errores().titulo }}</p> }
+          </div>
+
+          <div class="af__campo">
+            <label for="desc">Descripción <span class="af__req" aria-hidden="true">*</span> <em>Unas {{ SUG }} palabras</em></label>
+            <textarea id="desc" name="desc" rows="3" [(ngModel)]="d.descripcion" [maxlength]="MAX_DESC"
+              [placeholder]="'Color, tamaño, señas, horarios o condiciones.'"
+              [attr.aria-invalid]="intento() && !!errores().descripcion"></textarea>
+            @if (intento() && errores().descripcion) { <p class="af__error">{{ errores().descripcion }}</p> }
+          </div>
+
+          @if (def().pidePrecio && !precioEnFila()) {
+            <div class="af__campo">
+              <label for="precio">{{ def().etiquetaPrecio }} <span class="af__req" aria-hidden="true">*</span></label>
+              <input id="precio" name="precio" type="number" inputmode="decimal" min="0" step="0.10" [(ngModel)]="d.precio"
+                [attr.aria-invalid]="intento() && !!errores().precio" />
+              @if (intento() && errores().precio) { <p class="af__error">{{ errores().precio }}</p> }
+            </div>
+          }
+
+          <div class="af__fila">
+            @if (def().pideFecha) {
+              <div class="af__campo">
+                <label for="fecha">{{ def().etiquetaFecha }} <span class="af__req" aria-hidden="true">*</span></label>
+                <input id="fecha" name="fecha" type="date" [max]="hoy" [(ngModel)]="d.fecha" [attr.aria-invalid]="intento() && !!errores().fecha" />
+                @if (intento() && errores().fecha) { <p class="af__error">{{ errores().fecha }}</p> }
+              </div>
+              <div class="af__campo">
+                <label for="hora">Hora aproximada <em>(opcional)</em></label>
+                <input id="hora" name="hora" type="time" [(ngModel)]="d.hora" />
+              </div>
+            }
+            <div class="af__campo">
+              <label for="lugar">{{ def().etiquetaLugar }} <span class="af__req" aria-hidden="true">*</span></label>
+              <input id="lugar" name="lugar" [(ngModel)]="d.lugar" maxlength="120" [placeholder]="def().ayudaLugar" [attr.aria-invalid]="intento() && !!errores().lugar" />
+              @if (intento() && errores().lugar) { <p class="af__error">{{ errores().lugar }}</p> }
+            </div>
+            @if (def().pidePrecio && precioEnFila()) {
+              <div class="af__campo">
+                <label for="precio">{{ def().etiquetaPrecio }} <span class="af__req" aria-hidden="true">*</span></label>
+                <input id="precio" name="precio" type="number" inputmode="decimal" min="0" step="0.10" [(ngModel)]="d.precio"
+                  [attr.aria-invalid]="intento() && !!errores().precio" />
+                @if (intento() && errores().precio) { <p class="af__error">{{ errores().precio }}</p> }
+              </div>
+            }
+            <div class="af__campo" [class.af__campo--ancho]="precioEnFila()">
+              <label for="cel">Celular de contacto <span class="af__req" aria-hidden="true">*</span></label>
+              <input id="cel" name="cel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="9XX XXX XXX"
+                [(ngModel)]="d.celular" [attr.aria-invalid]="intento() && !!errores().celular" />
+              @if (intento() && errores().celular) { <p class="af__error">{{ errores().celular }}</p> }
+            </div>
+          </div>
+
+          <fieldset class="af__campo af__foto">
+            <legend>{{ etiquetaFoto() }} <em>(opcional)</em></legend>
+            <div class="af__foto-fila">
+              @if (previa(); as p) {
+                <img [src]="p" alt="Vista previa de la foto" class="af__previa" />
+                <div class="af__foto-acc">
+                  <label class="af__pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>
+                    Cambiar foto
+                    <input type="file" accept="image/*" class="sr-only" (change)="elegirFoto($event)" />
+                  </label>
+                  <button type="button" class="af__quitar" (click)="quitarFoto()">Quitar</button>
+                </div>
+              } @else {
+                <label class="af__pill af__pill--grande">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>
+                  @if (procesandoFoto()) { Preparando foto… } @else { Agregar foto }
+                  <input type="file" accept="image/*" class="sr-only" (change)="elegirFoto($event)" />
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          @if (paso() === 'fallo-foto') {
+            <div class="aviso-caja aviso-caja--alerta" role="alert">
+              <div><p><strong>No se pudo subir la foto.</strong> Lo que escribiste se conserva.</p>
+                <div class="af__botones">
+                  <button type="button" class="af__btn" (click)="enviar()">Reintentar</button>
+                  <button type="button" class="af__btn af__btn--sec" (click)="enviar(true)">Enviar sin foto</button>
+                </div></div>
+            </div>
+          } @else if (error(); as e) {
+            <div class="aviso-caja aviso-caja--error" role="alert"><p>{{ e }}</p></div>
+          }
+
+          <div class="af__pie">
+            <button type="submit" class="af__btn af__enviar" [disabled]="paso() === 'enviando' || procesandoFoto()">
+              @if (paso() === 'enviando') { {{ estadoTxt() }} } @else { Enviar a revisión }
+            </button>
+            <p>Podrás consultar el estado en Mis avisos.</p>
+          </div>
+        </form>
+      }
+    }
+  </div>
+</div>

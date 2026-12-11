@@ -1,0 +1,297 @@
+.acceso-fondo {
+  --ip-verde: #0f4d1c;
+  --ip-verde-2: #1e6b2a;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #fbf7ec;
+}
+
+.acceso-card {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 10px 40px rgba(40, 50, 20, 0.10);
+}
+
+@media (min-width: 820px) {
+  .acceso-card {
+    grid-template-columns: 1fr 1.02fr;
+    gap: 0;
+    min-height: 600px;
+  }
+}
+
+/* ---- Foto ---- */
+.acceso-foto {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 260px;
+  background: #2b5a22;
+}
+
+.acceso-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+
+.acceso-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(18, 60, 14, 0.55) 72%, rgba(14, 52, 12, 0.92) 100%);
+}
+
+.acceso-foto figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.acceso-foto__nombre {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.acceso-foto__lugar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* ---- Panel ---- */
+.acceso-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 14px 22px;
+}
+
+@media (min-width: 820px) {
+  .acceso-panel {
+    padding: 28px 30px 28px 30px;
+  }
+}
+
+.acceso-logo {
+  display: block;
+  width: min(100%, 270px);
+  height: auto;
+  margin: 0 auto 26px;
+}
+
+.acceso-titulo {
+  margin: 0 0 22px;
+  color: var(--ip-verde);
+  font-size: clamp(1.9rem, 4vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.acceso-form {
+  display: grid;
+  gap: 18px;
+}
+
+.acceso-campo {
+  display: grid;
+  gap: 8px;
+}
+
+.acceso-campo label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #1d2318;
+}
+
+.acceso-campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #b9bfb5;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  color: #1d2318;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.acceso-campo input::placeholder {
+  color: #8a9086;
+}
+
+.acceso-campo input:focus {
+  outline: none;
+  border-color: var(--ip-verde-2);
+  box-shadow: 0 0 0 3px rgba(30, 107, 42, 0.18);
+}
+
+.acceso-campo input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+
+.acceso-clave {
+  position: relative;
+}
+
+.acceso-clave input {
+  padding-right: 52px;
+}
+
+.acceso-ojo {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #2b3127;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.acceso-ojo:focus-visible {
+  outline: 2px solid var(--ip-verde-2);
+}
+
+.acceso-olvide {
+  justify-self: start;
+  margin-top: 4px;
+  color: var(--ip-verde-2);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acceso-error {
+  margin: 0;
+  color: #c62828;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.acceso-btn {
+  margin-top: 8px;
+  min-height: 54px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ip-verde);
+  color: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.acceso-btn:hover:not(:disabled) {
+  background: #0b3d15;
+}
+
+.acceso-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.acceso-nuevo {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #1d2318;
+}
+
+.acceso-nuevo a {
+  color: var(--ip-verde-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Variante «Crea tu cuenta» (registro.page usa esta misma hoja) ---- */
+.acceso-logo--chico {
+  width: min(100%, 190px);
+  margin-bottom: 14px;
+}
+
+.acceso-titulo--centro {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.acceso-sub {
+  margin: 0 0 18px;
+  text-align: center;
+  color: #2b3127;
+  font-size: 0.95rem;
+}
+
+.acceso-form--registro {
+  gap: 14px;
+}
+
+.acceso-form--registro .acceso-campo input {
+  min-height: 44px;
+}
+
+/* ---- Variante «Recupera tu contraseña» ---- */
+.acceso-titulo--largo {
+  font-size: clamp(1.6rem, 3.4vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.acceso-volver {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 18px;
+  color: var(--ip-verde);
+  font-weight: 600;
+}
+
+.acceso-volver span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acceso-panel--registro .acceso-nuevo {
+  margin-top: 18px;
+}

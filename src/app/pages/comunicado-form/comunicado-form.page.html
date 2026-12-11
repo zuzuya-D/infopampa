@@ -1,0 +1,84 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil (autoridad)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <a class="cf__volver" [routerLink]="editando() ? '/gestion/mis-comunicados' : auth.rutaPanel()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      Volver
+    </a>
+    <h1 class="pa__titulo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6v18h7" /><path d="M13 3l5 5v4" /><path d="M13 3v5h5M9 13h4M9 17h3M18 15v6M15 18h6" /></svg>
+      {{ editando() ? 'Editar comunicado' : 'Nuevo comunicado' }}
+    </h1>
+
+    @if (cargando()) {
+      <p class="cf__nota">Cargando…</p>
+    } @else if (noPermitido()) {
+      <p class="cf__nota">Solo quien publicó este comunicado puede editarlo, o ya fue retirado.</p>
+      <a class="pa__btn cf__enviar" routerLink="/gestion/mis-comunicados">Mis comunicados</a>
+    } @else {
+      <form class="cf" (ngSubmit)="guardar()" novalidate>
+        <div class="cf__campo cf__campo--tipo">
+          <label for="ctipo">Tipo de actividad</label>
+          <div class="cf__tipo">
+            <span class="cf__select">
+              <select id="ctipo" name="ctipo" [ngModel]="d.tipo" (ngModelChange)="elegirTipo($event)">
+                @for (t of tipos; track t.tipo) { <option [value]="t.tipo">{{ t.nombre }}</option> }
+              </select>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+            <p class="cf__lado">Asamblea, faena, reunión, invitación<br /><span>u otra actividad comunal.</span></p>
+          </div>
+        </div>
+
+        <div class="cf__campo">
+          <label for="ct">Título · hasta {{ MAX_TIT }} palabras</label>
+          <input id="ct" name="ct" [(ngModel)]="d.titulo" maxlength="90" [attr.aria-invalid]="intento() && !!errores().titulo" />
+          @if (palabrasTitulo() > MAX_TIT) { <p class="cf__error">Llevas {{ palabrasTitulo() }} palabras; usa hasta {{ MAX_TIT }}.</p> }
+          @else if (intento() && errores().titulo) { <p class="cf__error">{{ errores().titulo }}</p> }
+        </div>
+
+        <div class="cf__fila">
+          <div class="cf__campo">
+            <label for="cfe">Fecha</label>
+            <input id="cfe" name="cfe" type="date" [(ngModel)]="d.fecha" [attr.aria-invalid]="intento() && !!errores().fecha" />
+            @if (intento() && errores().fecha) { <p class="cf__error">{{ errores().fecha }}</p> }
+          </div>
+          <div class="cf__campo">
+            <label for="ch">Hora</label>
+            <input id="ch" name="ch" type="time" [(ngModel)]="d.hora" [attr.aria-invalid]="intento() && !!errores().hora" />
+            @if (intento() && errores().hora) { <p class="cf__error">{{ errores().hora }}</p> }
+          </div>
+          <div class="cf__campo">
+            <label for="cl">Lugar</label>
+            <span class="cf__conicono">
+              <input id="cl" name="cl" [(ngModel)]="d.lugar" maxlength="120" placeholder="Ej.: local comunal" [attr.aria-invalid]="intento() && !!errores().lugar" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+            </span>
+            @if (intento() && errores().lugar) { <p class="cf__error">{{ errores().lugar }}</p> }
+          </div>
+        </div>
+
+        <div class="cf__campo">
+          <label for="cd">{{ etiquetaDesc() }}</label>
+          <textarea id="cd" name="cd" rows="3" [(ngModel)]="d.descripcion" [maxlength]="MAX_DESC" aria-describedby="cd-a" [attr.aria-invalid]="intento() && !!errores().descripcion"></textarea>
+          <p id="cd-a" class="cf__ayuda">Puedes escribir unas {{ SUG }} palabras para explicar las indicaciones.@if (palabrasDesc() > 0) { <span> ({{ palabrasDesc() }} escritas)</span> }</p>
+          @if (intento() && errores().descripcion) { <p class="cf__error">{{ errores().descripcion }}</p> }
+        </div>
+
+        @if (error(); as e) { <p class="cf__error cf__error--caja" role="alert">{{ e }}</p> }
+
+        <button type="submit" class="pa__btn cf__enviar" [disabled]="enviando()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 16h6" /></svg>
+          @if (enviando()) { {{ editando() ? 'Guardando…' : 'Publicando…' }} } @else { {{ editando() ? 'Guardar cambios' : 'Publicar comunicado' }} }
+        </button>
+      </form>
+    }
+  </div>
+</div>

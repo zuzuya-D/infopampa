@@ -1,0 +1,68 @@
+<div class="com">
+  @if (esHabitante()) { <app-barra-habitante activa="inicio" /> }
+
+  <div class="com__cuerpo">
+    <a [routerLink]="auth.rutaPanel()" class="com__volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+      Volver al inicio
+    </a>
+    <h1 class="com__titulo">Comunicados de asamblea y faenas</h1>
+
+    @if (auth.puedePublicar()) {
+      <a class="com__nuevo" routerLink="/gestion/comunicado/nuevo"><app-icono nombre="mas" [tam]="20" /> Nuevo comunicado</a>
+    }
+
+    <div class="com__filtros" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="com__filtro" [attr.aria-pressed]="filtro() === null" (click)="filtro.set(null)">Todos</button>
+      @for (t of tipos; track t.tipo) {
+        <button type="button" class="com__filtro" [attr.aria-pressed]="filtro() === t.tipo" (click)="filtro.set(t.tipo)">{{ t.nombre }}</button>
+      }
+    </div>
+
+    @if (lista() === null) {
+      <p class="com__estado">Cargando comunicados…</p>
+    } @else {
+      @if (proximos().length === 0) { <p class="com__estado">No hay comunicados próximos.</p> }
+      <div class="com__lista">
+        @for (c of proximos(); track c.id) {
+          <ng-container [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: c }" />
+        }
+      </div>
+
+      @if (pasados().length) {
+        <h2 class="com__sub">Anteriores</h2>
+        <div class="com__lista com__lista--pasados">
+          @for (c of pasados(); track c.id) {
+            <ng-container [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: c }" />
+          }
+        </div>
+      }
+    }
+    @if (error()) { <p class="aviso-caja aviso-caja--error" role="alert">{{ error() }}</p> }
+  </div>
+</div>
+
+<ng-template #tarjeta let-c>
+  <article class="ct" [style.--borde]="estilo(c.tipo).borde" [style.--titulo]="estilo(c.tipo).titulo"
+    [style.--chip]="estilo(c.tipo).chip" [style.--chip-txt]="estilo(c.tipo).chipTxt" [attr.aria-labelledby]="'ct-' + c.id">
+    <span class="ct__chip"><app-icono [nombre]="def(c.tipo).icono" [tam]="22" /> {{ def(c.tipo).nombre }}</span>
+    <h3 class="ct__titulo" [id]="'ct-' + c.id"><a [routerLink]="['/comunicados', c.id]">{{ c.titulo }}</a></h3>
+    <p class="ct__dato">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f8f3a" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+        <path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2" stroke-width="2.2" /></svg>
+      {{ fecha(c.fecha) }}@if (c.hora) { • {{ hora(c.hora) }} }
+    </p>
+    @if (c.lugar) {
+      <p class="ct__dato">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4caf2a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" /></svg>
+        {{ c.lugar }}
+      </p>
+    }
+    @if (c.descripcion) {
+      <span class="ct__et">{{ etiqueta(c.tipo) }}:</span>
+      <p class="ct__desc">{{ c.descripcion }}</p>
+    }
+  </article>
+</ng-template>

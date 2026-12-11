@@ -1,0 +1,129 @@
+.dc__buscar {
+  margin-top: 16px;
+}
+
+.dc__buscar input {
+  min-height: 46px;
+  padding-left: 50px;
+  border-color: #b9c1b2;
+  background: #f6f7f4;
+  font-size: 1.05rem;
+}
+
+.dc__pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 18px;
+}
+
+.dc__pestana {
+  min-height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #ebecea;
+  color: #13240f;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc__pestana:hover {
+  background: #e0e2dd;
+}
+
+.dc__pestana--on,
+.dc__pestana--on:hover {
+  background: #f5c518;
+  font-weight: 800;
+}
+
+.dc__pestana:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+.dc__tabla {
+  border: 1px solid #d6dbd1;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dc__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 18px;
+  border-top: 1px solid #e3e6df;
+}
+
+.dc__fila > :nth-child(n + 2) {
+  justify-self: center;
+}
+
+.dc__fila--cab {
+  border-top: 0;
+  background: #e9ebe7;
+  color: #13240f;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.dc__fila--cab > :first-child {
+  padding-left: 0;
+}
+
+.dc__nombre {
+  color: #13240f;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.dc__nombre:hover {
+  text-decoration: underline;
+}
+
+.dc__nombre:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+}
+
+.dc__chip {
+  display: inline-block;
+  min-width: 90px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dc__rol--habitante { background: #d6f0d2; color: #1d4d16; }
+.dc__rol--autoridad { background: #fbe6a6; color: #5b3b00; }
+.dc__rol--administrador { background: #d9cff7; color: #3b2a7a; }
+.dc__rol--superadministrador { background: #0b3d22; color: #fff; }
+.dc__estado--activo { background: #a9e08f; color: #173d10; }
+.dc__estado--suspendido { background: #fdefc4; color: #5b3b00; }
+.dc__estado--baja { background: #fdecea; color: #8a1c12; }
+
+@media (max-width: 599px) {
+  .dc__fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dc__fila--cab {
+    display: none;
+  }
+
+  .dc__fila > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .dc__fila > :nth-child(n + 2) {
+    justify-self: start;
+  }
+}

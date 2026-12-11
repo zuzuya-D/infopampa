@@ -1,0 +1,81 @@
+/* Complementa ../objetos/objetos.page.css */
+.an__ilus {
+  width: 66px;
+  height: 66px;
+}
+
+.an__tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.an__tabs .obj__tab {
+  flex: none;
+  white-space: nowrap;
+}
+
+.an__chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #e3e4fb;
+  color: #23246e;
+}
+
+.an__chip--venta {
+  background: #c9ecc0;
+  color: #14501d;
+}
+
+.an__chip--alquiler {
+  background: #fbc57a;
+  color: #4a2a00;
+}
+
+.an__chip--servicio {
+  background: #dccff8;
+  color: #3d1c6b;
+}
+
+.an__precio {
+  font-weight: 600;
+}
+
+.an__cel {
+  position: relative;
+  z-index: 1;
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border: 1px solid #c9dcb6;
+  border-radius: 10px;
+  background: #f3f8ec;
+  color: #1d2318;
+  text-decoration: none;
+}
+
+.an__cel:hover {
+  background: #e8f2dc;
+}
+
+.an__cel-txt {
+  display: grid;
+  padding-left: 12px;
+  border-left: 2px solid #c9dcb6;
+  line-height: 1.2;
+}
+
+.an__cel-txt small {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.an__cel-txt strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}

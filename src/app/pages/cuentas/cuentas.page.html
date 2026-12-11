@@ -1,0 +1,109 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ miCargo() }}
+    </a>
+  </div>
+
+  @if (esSuper()) {
+  <div class="pa__hoja">
+    <h1 class="pa__titulo">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3" /><path d="M6.5 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V20" /><circle cx="5" cy="9.5" r="2.3" /><path d="M1.5 19v-1a3.5 3.5 0 0 1 3.5-3.5" /><circle cx="19" cy="9.5" r="2.3" /><path d="M22.5 19v-1a3.5 3.5 0 0 0-3.5-3.5" /></svg>
+      Directorio de cuentas
+    </h1>
+
+    <label class="cu__buscar dc__buscar">
+      <span class="sr-only">Buscar por nombre</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      <input type="search" placeholder="Buscar por nombre" [ngModel]="q()" (ngModelChange)="q.set($event)" />
+    </label>
+
+    <div class="dc__pestanas" role="group" aria-label="Filtrar cuentas">
+      @for (p of pestanas; track p.v) {
+        <button type="button" class="dc__pestana" [class.dc__pestana--on]="filtro() === p.v" [attr.aria-pressed]="filtro() === p.v" (click)="filtro.set(p.v)">{{ p.t }}</button>
+      }
+    </div>
+
+    @if (error()) { <p class="cu__vacio cu__vacio--error" role="alert">{{ error() }}</p> }
+    @else if (lista() === null) { <p class="cu__vacio">Cargando cuentas…</p> }
+    @else if (visibles().length === 0) { <p class="cu__vacio">No se encontraron cuentas.</p> }
+    @else {
+      <div class="dc__tabla" role="table" aria-label="Directorio de cuentas" aria-live="polite">
+        <div class="dc__fila dc__fila--cab" role="row">
+          <span role="columnheader">Nombre</span>
+          <span role="columnheader">Rol</span>
+          <span role="columnheader">Estado</span>
+        </div>
+        @for (u of visibles(); track u.uid) {
+          <div class="dc__fila" role="row">
+            <span role="cell"><a class="dc__nombre" [routerLink]="['/gestion/cuentas', u.uid]" [attr.aria-label]="'Ver cuenta de ' + u.nombreCompleto">{{ u.nombreCompleto }}</a></span>
+            <span role="cell"><span class="dc__chip" [class]="'dc__chip dc__rol--' + rolClase(u)">{{ cargo(u) }}</span></span>
+            <span role="cell"><span class="dc__chip" [class]="'dc__chip dc__estado--' + u.estado">{{ estadoTxt(u) }}</span></span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  } @else {
+  <div class="pa__hoja">
+    <h1 class="pa__titulo">
+      @if (esAutoridades()) {
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><path d="M8.8 12l2.2 2.2 4.3-4.4" /></svg>
+        Autoridades de la comunidad
+      } @else {
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" /><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1" /><path d="M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 3.5 5v1" /></svg>
+        Usuarios de la comunidad
+      }
+    </h1>
+    <p class="pa__sub">{{ esAutoridades() ? 'Abre la cuenta de un habitante para designarlo autoridad, o retira el cargo.' : 'Busca a la persona que necesita ayuda para acceder a su cuenta.' }}</p>
+
+    <div class="cu__filtros">
+      <label class="cu__buscar">
+        <span class="sr-only">Buscar por nombre o correo</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        <input type="search" placeholder="Buscar por nombre o correo" [ngModel]="q()" (ngModelChange)="q.set($event)" />
+      </label>
+      <label class="cu__sel">
+        <span class="sr-only">Filtrar por cargo</span>
+        <select [ngModel]="filtro()" (ngModelChange)="filtro.set($event)">
+          @for (f of filtros; track f.v) { <option [value]="f.v">{{ f.t }}</option> }
+        </select>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </label>
+    </div>
+
+    @if (error()) { <p class="cu__vacio cu__vacio--error" role="alert">{{ error() }}</p> }
+    @else if (lista() === null) { <p class="cu__vacio">Cargando cuentas…</p> }
+    @else if (visibles().length === 0) { <p class="cu__vacio">No se encontraron cuentas.</p> }
+    @else {
+      <div class="cu__tabla" role="table" aria-label="Cuentas" aria-live="polite">
+        <div class="cu__fila cu__fila--cab" role="row">
+          <span role="columnheader">Nombre</span>
+          <span role="columnheader">Cargo</span>
+          <span role="columnheader">Estado</span>
+          <span role="columnheader"><span class="sr-only">Acción</span></span>
+        </div>
+        @for (u of visibles(); track u.uid) {
+          <div class="cu__fila" role="row">
+            <span class="cu__nombre" role="cell">
+              <span class="cu__ini" aria-hidden="true">{{ iniciales(u) }}</span>
+              <span class="cu__txt"><strong>{{ u.nombreCompleto }}</strong><small>{{ u.correo }}</small></span>
+            </span>
+            <span class="cu__cargo" role="cell"><span class="cu__etq">Cargo: </span>{{ cargo(u) }}</span>
+            <span role="cell"><span class="cu__estado" [class]="'cu__estado cu__estado--' + u.estado">{{ estadoTxt(u) }}</span></span>
+            <span role="cell" class="cu__accion">
+              <a class="cu__ver" [routerLink]="['/gestion/cuentas', u.uid]" [attr.aria-label]="'Ver cuenta de ' + u.nombreCompleto">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+                Ver cuenta
+              </a>
+            </span>
+          </div>
+        }
+      </div>
+      <p class="cu__total">{{ visibles().length }} {{ visibles().length === 1 ? 'cuenta' : 'cuentas' }}</p>
+    }
+  </div>
+  }
+</div>

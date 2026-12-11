@@ -1,0 +1,421 @@
+.mc__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+
+.mc__sub {
+  margin-bottom: 0;
+}
+
+.mc__nuevo {
+  min-height: 58px;
+  padding: 0 26px;
+}
+
+@media (max-width: 639px) {
+  .mc__nuevo {
+    width: 100%;
+  }
+}
+
+.mc__vacio {
+  color: #3e4a3b;
+  padding: 24px 0;
+}
+
+.mc__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.mc {
+  border: 1px solid #dfe3da;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(20, 40, 20, 0.06);
+}
+
+.mc__arriba {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6e9e2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mc__arriba:hover .mc__titulo {
+  text-decoration: underline;
+}
+
+.mc__ico {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: #e7f1df;
+  color: #1d3b17;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.mc__ico::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  top: 6px;
+  bottom: 6px;
+  border-right: 1px solid #dfe3da;
+}
+
+.mc__info {
+  min-width: 0;
+  padding-left: 4px;
+}
+
+.mc__titulo {
+  display: block;
+  color: #13240f;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 8px;
+}
+
+.mc__tipo {
+  padding: 3px 22px;
+  border-radius: 6px;
+  background: #efe7da;
+  color: #13240f;
+  font-weight: 700;
+}
+
+.mc__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #26301f;
+  font-size: 1.02rem;
+}
+
+.mc__estado {
+  align-self: start;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: #d5ecc4;
+  color: #1d4d16;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mc__abajo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 12px 10px 16px;
+}
+
+.mc__lugar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #26301f;
+}
+
+.mc__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mc__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mc__btn:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+.mc__btn--editar {
+  min-width: 96px;
+  background: #f5c518;
+  color: #13240f;
+}
+
+.mc__btn--editar:hover {
+  background: #e8b70c;
+}
+
+.mc__btn--wa {
+  background: #0b3d22;
+  color: #fff;
+}
+
+.mc__btn--wa:hover {
+  background: #0f5130;
+}
+
+.mc__btn--quitar {
+  width: 40px;
+  padding: 0;
+  background: #fff;
+  color: #b42318;
+  border: 1px solid #f0c4bf;
+}
+
+.mc__btn--quitar:hover {
+  background: #fdecea;
+}
+
+@media (max-width: 639px) {
+  .mc__arriba {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mc__estado {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .mc__botones {
+    width: 100%;
+  }
+
+  .mc__btn--editar,
+  .mc__btn--wa {
+    flex: 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .mc__solo-ancho {
+    display: none;
+  }
+
+  .mc__ico {
+    align-self: start;
+    width: 52px;
+    height: 52px;
+  }
+
+  .mc__btn {
+    white-space: nowrap;
+  }
+
+  .pa__hoja {
+    padding-bottom: 96px;
+  }
+}
+
+/* ---- Variante de administración («Comunicados publicados») ---- */
+.mca {
+  padding: 12px 16px 14px 12px;
+}
+
+.mca__arriba {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e3e6df;
+  margin-left: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mca__arriba:hover .mca__titulo {
+  text-decoration: underline;
+}
+
+.mca__ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+}
+
+.mca__ico::after {
+  display: none;
+}
+
+.mca__info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mca__tipo {
+  color: #0b3d22;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mca__titulo {
+  color: #13240f;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mca__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 36px;
+  margin-top: 6px;
+  color: #26301f;
+  font-size: 0.9rem;
+}
+
+.mca__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mca__meta svg {
+  color: #3e4a3b;
+}
+
+.mca__estado {
+  align-self: start;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #d5ecc4;
+  color: #1d4d16;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mca__estado--pasado {
+  background: #eceee8;
+  color: #3e4a3b;
+}
+
+.mca__botones {
+  display: grid;
+  grid-template-columns: minmax(0, 116px) 1fr auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 0 0 54px;
+}
+
+.mca__botones .mca__btn--wa {
+  justify-self: end;
+  min-width: 190px;
+}
+
+.mca__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mca__btn:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+}
+
+.mca__btn--editar {
+  border: 1px solid #b9c1b2;
+  background: #fff;
+  color: #13240f;
+}
+
+.mca__btn--editar:hover {
+  background: #f1f4ed;
+}
+
+.mca__btn--wa {
+  border: 0;
+  background: #0b3d22;
+  color: #fff;
+}
+
+.mca__btn--wa:hover {
+  background: #0f5130;
+}
+
+.mca__btn--quitar {
+  min-width: 116px;
+  border: 1px solid #d9a3a8;
+  background: #fff;
+  color: #8a1c12;
+}
+
+.mca__btn--quitar:hover {
+  background: #fdf1f1;
+}
+
+@media (max-width: 639px) {
+  .mca__arriba {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .mca__estado {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .mca__botones {
+    grid-template-columns: 1fr 1fr;
+    padding-left: 0;
+  }
+
+  .mca__botones .mca__btn--wa {
+    justify-self: stretch;
+    min-width: 0;
+  }
+
+  .mca__btn--editar {
+    grid-column: 1;
+  }
+
+  .mca__btn--quitar {
+    min-width: 0;
+  }
+
+  .mca__btn--wa {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}

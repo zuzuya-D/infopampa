@@ -1,0 +1,107 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ cargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <div class="mc__cab">
+      <div>
+        <h1 class="pa__titulo">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 16h6" /></svg>
+          {{ esAdmin() ? 'Comunicados publicados' : 'Mis comunicados' }}
+        </h1>
+        <p class="pa__sub mc__sub">{{ esAdmin() ? 'Consulta los comunicados oficiales que has publicado.' : 'Comunicados oficiales publicados.' }}</p>
+      </div>
+      <a class="pa__btn mc__nuevo" routerLink="/gestion/comunicado/nuevo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6v18h7" /><path d="M13 3l5 5v4" /><path d="M13 3v5h5M9 13h4M9 17h3M18 15v6M15 18h6" /></svg>
+        Nuevo comunicado
+      </a>
+    </div>
+
+    @if (eliminado(); as t) {
+      <app-exito titulo="Comunicado eliminado" [texto]="'«' + t + '» se retiró de los comunicados y de la agenda de la comunidad.'" [extra]="quedan()" (cerrar)="eliminado.set(null)" />
+    }
+
+    @if (lista() === null) {
+      <p class="mc__vacio">Cargando…</p>
+    } @else if (lista()!.length === 0) {
+      <p class="mc__vacio">Todavía no publicaste comunicados.</p>
+    } @else {
+      @if (esAdmin()) {
+      <ul class="mc__lista">
+        @for (c of lista(); track c.id) {
+          <li class="mc mca">
+            <a class="mca__arriba" [routerLink]="['/comunicados', c.id]">
+              <span class="mc__ico mca__ico" aria-hidden="true"><app-icono [nombre]="def(c.tipo).icono" [tam]="26" /></span>
+              <span class="mca__info">
+                <span class="mca__tipo">{{ def(c.tipo).nombre }}</span>
+                <strong class="mca__titulo">{{ c.titulo }}</strong>
+                <span class="mca__meta">
+                  <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></svg>{{ fecha(c.fecha) }}</span>
+                  <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>{{ hora(c.hora) || 'Todo el día' }}</span>
+                  @if (c.lugar) { <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>{{ c.lugar }}</span> }
+                </span>
+              </span>
+              <span class="mca__estado" [class.mca__estado--pasado]="c.fecha < hoy">{{ c.fecha < hoy ? 'Realizado' : 'Publicado' }}</span>
+            </a>
+            <div class="mca__botones">
+              <a class="mca__btn mca__btn--editar" [routerLink]="['/gestion/comunicado', c.id, 'editar']">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+                Editar
+              </a>
+              <button type="button" class="mca__btn mca__btn--wa" (click)="compartir(c)"><app-icono nombre="whatsapp" [tam]="18" /><span><span class="mc__solo-ancho">Compartir por </span>WhatsApp</span></button>
+              <button type="button" class="mca__btn mca__btn--quitar" (click)="retirar(c)" [attr.aria-label]="'Eliminar ' + c.titulo"><app-icono nombre="eliminar" [tam]="18" /> Eliminar</button>
+            </div>
+          </li>
+        }
+      </ul>
+      } @else {
+      <ul class="mc__lista">
+        @for (c of lista(); track c.id) {
+          <li class="mc">
+            <a class="mc__arriba" [routerLink]="['/comunicados', c.id]">
+              <span class="mc__ico" aria-hidden="true">
+                <app-icono [nombre]="def(c.tipo).icono" [tam]="34" />
+              </span>
+              <span class="mc__info">
+                <strong class="mc__titulo">{{ c.titulo }}</strong>
+                <span class="mc__meta">
+                  <span class="mc__tipo">{{ def(c.tipo).nombre }}</span>
+                  <span class="mc__fecha">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></svg>
+                    {{ fecha(c.fecha) }}@if (c.hora) { · {{ hora(c.hora) }} }
+                  </span>
+                </span>
+              </span>
+              <span class="mc__estado">{{ c.fecha < hoy ? 'Realizado' : 'Publicado' }}</span>
+            </a>
+            <div class="mc__abajo">
+              <span class="mc__lugar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                {{ c.lugar || 'Sin lugar indicado' }}
+              </span>
+              <span class="mc__botones">
+                <a class="mc__btn mc__btn--editar" [routerLink]="['/gestion/comunicado', c.id, 'editar']">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+                  Editar
+                </a>
+                <button type="button" class="mc__btn mc__btn--wa" (click)="compartir(c)">
+                  <app-icono nombre="whatsapp" [tam]="20" />
+                  <span class="mc__solo-ancho">Compartir por</span> WhatsApp
+                </button>
+                <button type="button" class="mc__btn mc__btn--quitar" (click)="retirar(c)" [attr.aria-label]="'Eliminar ' + c.titulo" title="Eliminar">
+                  <app-icono nombre="eliminar" [tam]="20" />
+                </button>
+              </span>
+            </div>
+          </li>
+        }
+      </ul>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,268 @@
+.pad__cab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #13321b;
+  margin-bottom: 22px;
+}
+
+.pad__cab svg {
+  flex: none;
+}
+
+.pad__sub {
+  margin: 4px 0 0;
+  color: #26301f;
+  font-size: 1.15rem;
+}
+
+.pad__tarjetas {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 700px) {
+  .pad__tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pad__t {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 170px;
+  padding: 18px 14px;
+  border: 1px solid #dfe3da;
+  border-radius: 10px;
+  background: #f4f5f1;
+  color: #13240f;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pad__t:hover {
+  background: #eef1e9;
+  border-color: #c9cfc3;
+}
+
+.pad__t:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+.pad__tt {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pad__flecha {
+  display: grid;
+  place-items: center;
+  width: min(100%, 96px);
+  height: 30px;
+  border-radius: 6px;
+  background: #f5c518;
+}
+
+.pad__num {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #0b3d22;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.pad__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 18px 12px;
+  color: #0b3d22;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pad__link:hover {
+  text-decoration: underline;
+}
+
+.pad__link--fin {
+  margin: 12px 0 0 4px;
+}
+
+.pad__com {
+  margin-top: 6px;
+  padding: 12px 14px 14px;
+  border: 1px solid #dfe3da;
+  border-radius: 10px;
+}
+
+.pad__com-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.pad__com-cab h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: #13240f;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.pad__nuevo {
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 1.05rem;
+}
+
+.pad__vacio {
+  margin: 0;
+  padding: 16px;
+  color: #3e4a3b;
+}
+
+.pad__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pad__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 8px 10px;
+  border: 1px solid #dfe3da;
+  border-radius: 8px;
+}
+
+.pad__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pad__info strong {
+  display: block;
+  color: #13240f;
+  font-size: 0.98rem;
+}
+
+.pad__info:hover strong {
+  text-decoration: underline;
+}
+
+.pad__info small {
+  color: #3e4a3b;
+  font-size: 0.82rem;
+}
+
+.pad__ico {
+  flex: none;
+  color: #1d3b17;
+}
+
+.pad__estado {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #d5ecc4;
+  color: #1d4d16;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pad__estado--pasado {
+  background: #eceee8;
+  color: #3e4a3b;
+}
+
+.pad__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pad__btn:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+}
+
+.pad__btn--wa {
+  border: 0;
+  background: #0b3d22;
+  color: #fff;
+}
+
+.pad__btn--wa:hover {
+  background: #0f5130;
+}
+
+.pad__btn--quitar {
+  border: 1px solid #d9a3a8;
+  background: #fff;
+  color: #8a1c12;
+}
+
+.pad__btn--quitar:hover {
+  background: #fdf1f1;
+}
+
+@media (max-width: 760px) {
+  .pad__fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pad__btn {
+    flex: 1;
+  }
+
+  .pad__btn--wa {
+    grid-column: 1;
+  }
+
+  .pad__oculto-movil {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .pa__hoja {
+    padding-bottom: 96px;
+  }
+}

@@ -1,0 +1,35 @@
+<header class="enc" [class.enc--pano]="panoramica()" [class.enc--compacto]="compacto()" [style.background-image]="fondo()">
+  <div class="enc__velo">
+    <div class="contenedor enc__barra">
+      <a [routerLink]="conSesion() && auth.usuario() ? inicio() : '/acceso'" class="enc__marca" aria-label="InfoPampa, ir al inicio">
+        <app-logo [alto]="32" [placa]="true" />
+      </a>
+      @if (conSesion() && auth.usuario() && auth.perfil()) {
+        <nav class="enc__acciones" aria-label="Cuenta">
+          <a routerLink="/notificaciones" class="enc__btn" aria-label="Notificaciones">
+            <app-icono nombre="campana" />
+            <span class="enc__btn-txt">Avisos</span>
+            @if (notifs.sinLeer() > 0) { <span class="enc__badge" aria-label="sin leer">{{ notifs.sinLeer() }}</span> }
+          </a>
+          <a routerLink="/perfil" class="enc__btn">
+            <app-icono nombre="perfil" /><span class="enc__btn-txt">Mi perfil</span>
+          </a>
+          <button type="button" class="enc__btn" (click)="salir()">
+            <app-icono nombre="salir" /><span class="enc__btn-txt">Salir</span>
+          </button>
+        </nav>
+      }
+    </div>
+    <div class="contenedor enc__texto">
+      @if (atras(); as ruta) {
+        <a [routerLink]="ruta" class="enc__volver"><app-icono nombre="atras" [tam]="20" /> Volver</a>
+      }
+      @if (conSesion() && cargo()) {
+        <p class="enc__cargo"><app-icono [nombre]="panoramica() ? 'escudo' : 'perfil'" [tam]="16" /> {{ cargo() }}@if (auth.perfil()) { · {{ auth.perfil()!.nombre }} }</p>
+      }
+      <h1 class="enc__titulo">{{ titulo() }}</h1>
+      @if (subtitulo()) { <p class="enc__sub">{{ subtitulo() }}</p> }
+      <ng-content />
+    </div>
+  </div>
+</header>

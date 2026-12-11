@@ -1,0 +1,48 @@
+<dialog #dlg class="dialogo conf-dlg" (cancel)="responder(false); $event.preventDefault()" aria-labelledby="conf-titulo" aria-describedby="conf-mensaje">
+  @if (svc.confirmacion(); as c) {
+    <form method="dialog" (submit)="$event.preventDefault(); responder(true)">
+      <div class="conf__cab">
+        <span class="conf__ico" [class.conf__ico--peligro]="c.peligro" aria-hidden="true">
+          <app-icono [nombre]="c.peligro ? 'eliminar' : 'info'" [tam]="20" />
+        </span>
+        <h2 id="conf-titulo" class="conf__titulo">{{ c.titulo }}</h2>
+        <button type="button" class="conf__cerrar" (click)="responder(false)" aria-label="Cerrar"><app-icono nombre="x" [tam]="20" /></button>
+      </div>
+
+      @if (c.ficha; as f) {
+        <div class="conf__ficha">
+          <span class="conf__ficha-ico" aria-hidden="true"><app-icono [nombre]="f.icono" [tam]="24" /></span>
+          <span class="conf__ficha-txt">
+            <span class="conf__ficha-et">{{ f.etiqueta }}</span>
+            <strong>{{ f.titulo }}</strong>
+            @if (f.detalle) { <small>{{ f.detalle }}</small> }
+          </span>
+        </div>
+      } @else if (c.objeto) {
+        <p class="conf__objeto">«{{ c.objeto }}»</p>
+      }
+
+      <p id="conf-mensaje" class="conf__mensaje">{{ c.mensaje }}</p>
+
+      @if (c.pedirMotivo) {
+        <div class="conf__campo">
+          <label for="conf-motivo">{{ c.pedirMotivo }} · obligatorio</label>
+          <textarea id="conf-motivo" name="motivo" rows="3" [(ngModel)]="motivo" maxlength="300" required></textarea>
+          @if (intento() && !motivo.trim()) { <p class="conf__error" role="alert">Escribe el motivo para continuar.</p> }
+        </div>
+      }
+
+      @if (c.nota) {
+        <p class="conf__nota"><app-icono nombre="whatsapp" [tam]="16" /> {{ c.nota }}</p>
+      }
+
+      <div class="conf__botones">
+        <button type="button" class="conf__btn" (click)="responder(false)">Cancelar</button>
+        <button type="submit" class="conf__btn" [class.conf__btn--peligro]="c.peligro" [class.conf__btn--ok]="!c.peligro">
+          @if (c.peligro) { <app-icono nombre="eliminar" [tam]="18" /> }
+          {{ c.confirmar }}
+        </button>
+      </div>
+    </form>
+  }
+</dialog>

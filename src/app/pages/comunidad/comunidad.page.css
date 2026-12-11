@@ -1,0 +1,107 @@
+.dco {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin-top: 14px;
+  padding: 18px 20px 22px;
+  border: 1px solid #e0e3dc;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(19, 36, 15, 0.06);
+}
+
+.dco__campo {
+  display: grid;
+  gap: 6px;
+}
+
+.dco__campo label {
+  color: #13240f;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.dco__campo input,
+.dco__campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #c9cfc3;
+  border-radius: 8px;
+  background: #fff;
+  color: #13240f;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.dco__campo input {
+  min-height: 44px;
+}
+
+.dco__campo textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.dco__campo input:focus,
+.dco__campo textarea:focus {
+  outline: 3px solid #f5c518;
+  outline-offset: 0;
+  border-color: #0b3d22;
+}
+
+.dco__campo [aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.dco__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dco__btn {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  min-width: 250px;
+  margin-top: 8px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 10px;
+  background: #f5c518;
+  color: #13240f;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dco__btn:hover {
+  background: #e8b70c;
+}
+
+.dco__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dco__btn:focus-visible {
+  outline: 3px solid #0b3d22;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .dco__btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pa__hoja {
+    padding-bottom: 96px;
+  }
+}

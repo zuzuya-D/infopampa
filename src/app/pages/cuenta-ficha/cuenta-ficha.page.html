@@ -1,0 +1,101 @@
+<div class="pa">
+  <div class="pa__foto">
+    <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+    <a routerLink="/perfil" class="pa__cargo" aria-label="Mi perfil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      {{ miCargo() }}
+    </a>
+  </div>
+
+  <div class="pa__hoja">
+    <a class="fc__volver" routerLink="/gestion/cuentas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      Usuarios de la comunidad
+    </a>
+    <h1 class="pa__titulo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5v-1A5 5 0 0 1 9.5 14.5h5a5 5 0 0 1 5 5v1" /></svg>
+      Detalle de cuenta
+    </h1>
+
+    @if (u() === undefined) {
+      <p class="fc__nota">Cargando…</p>
+    } @else if (u() === null) {
+      <p class="fc__nota">La cuenta no existe o no tienes permiso para verla.</p>
+    } @else {
+      @let c = u()!;
+      <section class="fc__caja">
+        <div class="fc__persona">
+          <span class="fc__ini" aria-hidden="true">{{ iniciales() }}</span>
+          <div>
+            <h2 class="fc__nombre">{{ c.nombreCompleto }}</h2>
+            <div class="fc__chips">
+              <span class="fc__chip">{{ cargo() }}</span>
+              <span class="fc__chip" [class]="'fc__chip fc__chip--' + c.estado">{{ estadoTxt() }}</span>
+            </div>
+          </div>
+        </div>
+        @if (c.estado !== 'activo' && c.motivoEstado) {
+          <p class="fc__motivo"><strong>Motivo de la medida:</strong> {{ c.motivoEstado }}</p>
+        }
+        <div class="fc__correo">
+          <div>
+            <span class="fc__etq">Correo registrado</span>
+            <strong>{{ c.correo }}</strong>
+            @if (c.celular) { <span class="fc__extra">Celular: {{ c.celular }}</span> }
+            @if (c.creadoEn) { <span class="fc__extra">Registrada el {{ momento($any(c.creadoEn)) }}</span> }
+          </div>
+          @if (!esSuperObjetivo() && !esYo()) {
+            <button type="button" class="fc__btn fc__btn--amarillo" (click)="enviarEnlace()" [disabled]="ocupado()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="M3.5 6.5l8.5 6.5 8.5-6.5" /></svg>
+              Enviar enlace de recuperación
+            </button>
+          }
+        </div>
+      </section>
+
+      @if (esSuperObjetivo()) {
+        <p class="fc__nota fc__nota--caja">La cuenta del superadministrador está protegida y no se modifica desde aquí.</p>
+      } @else if (esYo()) {
+        <p class="fc__nota fc__nota--caja">No puedes cambiar tu propio cargo ni tu estado.</p>
+      } @else if (!puede()) {
+        <p class="fc__nota fc__nota--caja">Esta cuenta la administra el superadministrador.</p>
+      } @else {
+        <section class="fc__caja" aria-labelledby="fc-cargo">
+          <h2 id="fc-cargo" class="fc__sub">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><circle cx="12" cy="10" r="2.4" /><path d="M8.5 16a3.5 3.5 0 0 1 7 0" /></svg>
+            Cargo en la comunidad
+          </h2>
+          <div class="fc__botones">
+            @if (c.rol === 'habitante') { <button type="button" class="fc__btn fc__btn--verde" (click)="rol('autoridad')" [disabled]="ocupado() || c.estado !== 'activo'">Designar como autoridad</button> }
+            @if (c.rol === 'autoridad') { <button type="button" class="fc__btn fc__btn--rojo" (click)="rol('habitante')" [disabled]="ocupado()">Retirar cargo de autoridad</button> }
+            @if (puedeAdmins() && c.rol !== 'administrador') { <button type="button" class="fc__btn fc__btn--borde" (click)="rol('administrador')" [disabled]="ocupado() || c.estado !== 'activo'">Designar como administrador</button> }
+            @if (puedeAdmins() && c.rol === 'administrador') { <button type="button" class="fc__btn fc__btn--rojo" (click)="rol('habitante')" [disabled]="ocupado()">Retirar cargo de administrador</button> }
+          </div>
+          @if (c.rol === 'habitante' && c.estado !== 'activo') { <p class="fc__ayuda">Reactiva la cuenta antes de designarle un cargo.</p> }
+        </section>
+
+        <section class="fc__caja" aria-labelledby="fc-medidas">
+          <h2 id="fc-medidas" class="fc__sub">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" /><path d="M8.8 12l2.2 2.2 4.3-4.4" /></svg>
+            Medidas sobre la cuenta
+          </h2>
+          @if (c.estado !== 'activo') {
+            <p class="fc__ayuda">La cuenta está {{ c.estado === 'baja' ? 'dada de baja' : 'suspendida' }}. Puedes reactivarla o cambiar la medida.</p>
+          }
+          <div class="fc__campo">
+            <label for="cf-motivo">Motivo de la medida</label>
+            <textarea id="cf-motivo" name="motivo" rows="2" maxlength="300" [(ngModel)]="motivo"
+              placeholder="Explica por qué corresponde aplicar la medida."
+              [attr.aria-invalid]="intentoMedida() && !motivo.trim()" aria-describedby="cf-motivo-err"></textarea>
+            @if (intentoMedida() && !motivo.trim()) { <p id="cf-motivo-err" class="fc__error">Escribe el motivo antes de aplicar la medida.</p> }
+          </div>
+          <div class="fc__botones">
+            @if (c.estado !== 'activo') { <button type="button" class="fc__btn fc__btn--verde" (click)="estado('activo')" [disabled]="ocupado()">Reactivar cuenta</button> }
+            @if (c.estado !== 'suspendido') { <button type="button" class="fc__btn fc__btn--borde" (click)="estado('suspendido')" [disabled]="ocupado()">Suspender cuenta</button> }
+            @if (c.estado !== 'baja') { <button type="button" class="fc__btn fc__btn--rojo" (click)="estado('baja')" [disabled]="ocupado()">Dar de baja</button> }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</div>

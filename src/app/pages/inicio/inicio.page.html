@@ -1,0 +1,85 @@
+<div class="panel">
+  <app-barra-habitante activa="inicio" />
+
+  <div class="panel__cuerpo">
+    <section class="hero" aria-labelledby="t-hola">
+      <img src="/img/Portada_Panoramica_Pampamarca.jpg" alt="" />
+      <div class="hero__txt">
+        <h1 id="t-hola">Hola{{ nombre() ? ", " + nombre() : "" }}</h1>
+        <p>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#f5b819" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z" /></svg>
+          {{ comunidad().nombre }} · {{ distrito() }}
+        </p>
+      </div>
+    </section>
+
+    <app-push-banner />
+
+    <div class="explora">
+      <h2 id="t-explora">Explora tu comunidad</h2>
+      <a routerLink="/crear-aviso" class="explora__btn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Crear aviso
+      </a>
+    </div>
+
+    <nav class="tarjetas" aria-labelledby="t-explora">
+      @for (t of tarjetas; track t.ruta) {
+        <a class="tarjeta-ex" [routerLink]="t.ruta">
+          <span class="tarjeta-ex__ilus" [style.background]="t.fondo" aria-hidden="true">
+            @switch (t.ilus) {
+              @case ('megafono') {
+                <svg viewBox="0 0 64 64">
+                  <path d="M14 27h8v12h-8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z" fill="#2f8f3a" />
+                  <path d="M22 27l22-11v34L22 39z" fill="#f5b819" />
+                  <path d="M22 27l22-11v6L22 33z" fill="#ffd34d" />
+                  <ellipse cx="44" cy="33" rx="4" ry="17" fill="#e0a20c" />
+                  <path d="M17 39h6l3 11a2 2 0 0 1-2 2.5h-3a2 2 0 0 1-2-1.6z" fill="#1f6b2a" />
+                  <path d="M52 24l6-4M53 33h7M52 42l6 4" stroke="#d7193a" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              }
+              @case ('calendario') {
+                <svg viewBox="0 0 64 64">
+                  <rect x="11" y="14" width="42" height="40" rx="6" fill="#fff" stroke="#8a5a2b" stroke-width="2.5" />
+                  <path d="M11 20a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v6H11z" fill="#d7193a" />
+                  <rect x="20" y="9" width="4" height="10" rx="2" fill="#6b4f1d" />
+                  <rect x="40" y="9" width="4" height="10" rx="2" fill="#6b4f1d" />
+                  <g fill="#f5b819"><rect x="17" y="31" width="7" height="6" rx="1.5" /><rect x="28" y="31" width="7" height="6" rx="1.5" /><rect x="17" y="41" width="7" height="6" rx="1.5" /><rect x="28" y="41" width="7" height="6" rx="1.5" /></g>
+                  <rect x="38" y="31" width="11" height="16" rx="2.5" fill="#2f8f3a" />
+                  <path d="M40.5 39l2.6 2.6 4.4-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              }
+              @case ('lupa') {
+                <svg viewBox="0 0 64 64">
+                  <path d="M37 38l14 14" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="27" cy="27" r="17" fill="#cdeefa" stroke="#1d4f8f" stroke-width="5" />
+                  <circle cx="22" cy="27" r="5.5" fill="none" stroke="#e0a20c" stroke-width="3.5" />
+                  <path d="M27.5 27H37v4M33 27v3.5" fill="none" stroke="#e0a20c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M17 17a13 13 0 0 1 8-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+                </svg>
+              }
+              @case ('tienda') {
+                <svg viewBox="0 0 64 64">
+                  <rect x="13" y="22" width="3.5" height="20" fill="#7a4a1e" />
+                  <rect x="47.5" y="22" width="3.5" height="20" fill="#7a4a1e" />
+                  <path d="M10 14h44l3 10H7z" fill="#2f8f3a" />
+                  <path d="M17.3 14h7.3l-1.2 10h-8.6zM31.9 14h7.3l1.4 10h-8.6z" fill="#fff" />
+                  <path d="M7 24h50v2a5 5 0 0 1-5 5h-1a5 5 0 0 1-4-2 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-8 0 5 5 0 0 1-4 2h-1a5 5 0 0 1-5-5z" fill="#1f6b2a" />
+                  <circle cx="22" cy="40" r="4.5" fill="#d7193a" /><circle cx="30" cy="38.5" r="4.5" fill="#f5b819" />
+                  <circle cx="38" cy="40" r="4.5" fill="#e8742a" /><circle cx="44" cy="38" r="3.5" fill="#6fb33a" />
+                  <path d="M11 41h42l-3 13H14z" fill="#b8742f" />
+                  <path d="M13 46h38M14.5 50h35" stroke="#8a5222" stroke-width="2" />
+                </svg>
+              }
+            }
+          </span>
+          <span class="tarjeta-ex__txt">
+            <strong>{{ t.titulo }}</strong>
+            <span>{{ t.texto }}</span>
+          </span>
+          <svg class="tarjeta-ex__flecha" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </a>
+      }
+    </nav>
+  </div>
+</div>

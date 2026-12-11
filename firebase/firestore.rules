@@ -1,0 +1,246 @@
+rules_version = '2';
+// InfoPampa — reglas de Cloud Firestore.
+// Cargo, autor, aprobación y estado de cuenta solo cambian según estas reglas,
+// nunca por un cambio directo desde el navegador.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Utilidades ----------
+    function sesion() { return request.auth != null; }
+    function miUid() { return request.auth.uid; }
+    function avisoRef(id) { return /databases/$(database)/documents/avisos/$(id); }
+    function comunicadoRef(id) { return /databases/$(database)/documents/comunicados/$(id); }
+    function sistema() { return /databases/$(database)/documents/config/sistema; }
+    function esSuperUid(id) { return exists(sistema()) && get(sistema()).data.superadminUid == id; }
+    function esSuper() { return sesion() && esSuperUid(miUid()); }
+    function miPerfilRef() { return /databases/$(database)/documents/usuarios/$(miUid()); }
+    function tengoPerfil() { return exists(miPerfilRef()); }
+    function yo() { return get(miPerfilRef()).data; }
+    function activo() { return sesion() && (esSuper() || (tengoPerfil() && yo().estado == 'activo')); }
+    function miRol() { return esSuper() ? 'superadministrador' : yo().rol; }
+    function revisor() { return activo() && miRol() in ['autoridad', 'administrador', 'superadministrador']; }
+    function gestion() { return activo() && miRol() in ['administrador', 'superadministrador']; }
+    function cambia() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function soloCambia(campos) { return cambia().hasOnly(campos); }
+    function txt(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function txtONulo(v, max) { return v == null || txt(v, 0, max); }
+    function palabras(v) { return v.trim().split('\\s+').size(); }
+
+    // ---------- Configuración ----------
+    // config/sistema { superadminUid } se crea una sola vez desde la consola de Firebase.
+    match /config/sistema {
+      allow read: if sesion();
+      allow write: if false;
+    }
+    match /config/comunidad {
+      allow read: if true; // nombre y ubicación se muestran en la portada
+      allow write: if esSuper()
+        && request.resource.data.keys().hasOnly(['nombre', 'ubicacion', 'descripcion', 'actualizadoEn'])
+        && txt(request.resource.data.nombre, 1, 80)
+        && txt(request.resource.data.ubicacion, 1, 150)
+        && txt(request.resource.data.descripcion, 0, 600)
+        && request.resource.data.actualizadoEn == request.time;
+    }
+
+    // ---------- Usuarios ----------
+    match /usuarios/{id} {
+      allow read: if sesion() && (miUid() == id || gestion());
+
+      // Registro: un solo perfil por UID, siempre como habitante activo.
+      allow create: if sesion() && miUid() == id
+        && request.resource.data.keys().hasOnly(['nombre', 'apellidos', 'nombreCompleto', 'nombreBusqueda', 'correo', 'celular', 'rol', 'estado', 'motivoEstado', 'creadoEn', 'actualizadoEn'])
+        && txt(request.resource.data.nombre, 1, 60)
+        && txt(request.resource.data.apellidos, 1, 80)
+        && txt(request.resource.data.nombreCompleto, 1, 141)
+        && txt(request.resource.data.nombreBusqueda, 1, 141)
+        && request.resource.data.correo == request.auth.token.email.lower()
+        && txt(request.resource.data.celular, 0, 11)
+        && request.resource.data.rol == 'habitante'
+        && request.resource.data.estado == 'activo'
+        && request.resource.data.motivoEstado == null
+        && request.resource.data.creadoEn == request.time
+        && request.resource.data.actualizadoEn == request.time;
+
+      // El titular solo edita sus datos personales.
+      allow update: if sesion() && miUid() == id && activo()
+        && soloCambia(['nombre', 'apellidos', 'nombreCompleto', 'nombreBusqueda', 'celular', 'actualizadoEn', 'notifsVistasHasta'])
+        && txt(request.resource.data.nombre, 1, 60)
+        && txt(request.resource.data.apellidos, 1, 80)
+        && txt(request.resource.data.nombreCompleto, 1, 141)
+        && txt(request.resource.data.nombreBusqueda, 1, 141)
+        && (request.resource.data.celular == '' || request.resource.data.celular.matches('^9[0-9]{8}$'))
+        && (!('actualizadoEn' in cambia()) || request.resource.data.actualizadoEn == request.time)
+        && (!('notifsVistasHasta' in cambia()) || request.resource.data.notifsVistasHasta == request.time);
+
+      // Cargos. Nadie se asigna cargos a sí mismo ni toca al superadministrador.
+      // Administrador: solo habitante <-> autoridad. Superadministrador: también administrador.
+      allow update: if gestion() && miUid() != id && !esSuperUid(id)
+        && soloCambia(['rol', 'rolAsignadoPor', 'rolAsignadoEn'])
+        && request.resource.data.rolAsignadoPor == miUid()
+        && request.resource.data.rolAsignadoEn == request.time
+        && (
+          (esSuper() && request.resource.data.rol in ['habitante', 'autoridad', 'administrador'])
+          || (!esSuper() && resource.data.rol in ['habitante', 'autoridad'] && request.resource.data.rol in ['habitante', 'autoridad'])
+        );
+
+      // Suspensión, baja o reactivación con motivo registrado.
+      allow update: if gestion() && miUid() != id && !esSuperUid(id)
+        && soloCambia(['estado', 'motivoEstado', 'estadoCambiadoPor', 'estadoCambiadoEn'])
+        && request.resource.data.estado in ['activo', 'suspendido', 'baja']
+        && request.resource.data.estadoCambiadoPor == miUid()
+        && request.resource.data.estadoCambiadoEn == request.time
+        && (request.resource.data.estado == 'activo'
+              ? request.resource.data.motivoEstado == null
+              : txt(request.resource.data.motivoEstado, 1, 300))
+        && (esSuper() || resource.data.rol in ['habitante', 'autoridad']);
+
+      allow delete: if false;
+
+      // Notificaciones personales (decisión sobre un aviso propio).
+      match /bandeja/{n} {
+        allow read, delete: if sesion() && miUid() == id;
+        allow update: if sesion() && miUid() == id && soloCambia(['leida']) && request.resource.data.leida is bool;
+        allow create, update: if revisor()
+          && n == 'aviso-' + request.resource.data.avisoId
+          && request.resource.data.keys().hasOnly(['avisoId', 'titulo', 'decision', 'motivo', 'leida', 'creadoEn'])
+          && getAfter(avisoRef(request.resource.data.avisoId)).data.autorUid == id
+          && getAfter(avisoRef(request.resource.data.avisoId)).data.revisadoPor == miUid()
+          && getAfter(avisoRef(request.resource.data.avisoId)).data.estado == request.resource.data.decision
+          && request.resource.data.leida == false
+          && request.resource.data.creadoEn == request.time;
+      }
+    }
+
+    // ---------- Avisos de habitantes ----------
+    function avisoValido(d, id) {
+      return d.keys().hasOnly(['tipo', 'categoria', 'titulo', 'descripcion', 'celular', 'fotoRuta', 'fecha', 'hora', 'lugar', 'precio',
+                               'autorUid', 'autorNombre', 'estado', 'motivoRechazo', 'revisadoPor', 'revisadoPorNombre', 'revisadoEn', 'creadoEn'])
+        && d.tipo in ['encontrado', 'perdido', 'venta', 'alquiler', 'servicio', 'otro']
+        && d.categoria == (d.tipo in ['encontrado', 'perdido'] ? 'objetos' : 'anuncios')
+        && txt(d.titulo, 1, 90) && palabras(d.titulo) <= 9
+        && txt(d.descripcion, 1, 600)
+        && d.celular is string && d.celular.matches('^9[0-9]{8}$')
+        && txt(d.lugar, 1, 120)
+        && txt(d.autorNombre, 0, 141)
+        && (d.tipo in ['encontrado', 'perdido']
+              ? (d.fecha is string && d.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
+              : d.fecha == null)
+        && (d.hora == null || (d.tipo in ['encontrado', 'perdido'] && d.hora is string && d.hora.matches('^[0-9]{2}:[0-9]{2}$')))
+        && (d.tipo in ['venta', 'alquiler']
+              ? (d.precio is number && d.precio >= 0 && d.precio < 10000000)
+              : d.precio == null)
+        && (d.fotoRuta == null || d.fotoRuta == linkFoto(d.tipo, id));
+    }
+
+    // Link público de la foto en Supabase Storage (bucket «almacenamiento», carpeta según el tipo).
+    // Debe coincidir con FotosService.linkDe.
+    function linkFoto(tipo, id) {
+      return 'https://fushipcqyunbfawjjxhj.supabase.co/storage/v1/object/public/almacenamiento/'
+        + carpetaFoto(tipo) + '/' + miUid() + '/' + id + '.jpg';
+    }
+
+    // Carpeta según el tipo de aviso (igual que CARPETA_TIPO en FotosService).
+    function carpetaFoto(tipo) {
+      return {'perdido': 'objetos-perdidos', 'encontrado': 'objetos-encontrados', 'venta': 'ventas',
+              'alquiler': 'alquileres', 'servicio': 'servicios', 'otro': 'otros'}[tipo];
+    }
+
+    // ---------- Archivos subidos a Supabase Storage (solo se guarda su link) ----------
+    match /archivos/{id} {
+      allow read: if gestion();
+      allow create: if gestion()
+        && request.resource.data.keys().hasOnly(['url', 'nombre', 'tipo', 'tamano', 'subidoPor', 'creadoEn'])
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('^https://fushipcqyunbfawjjxhj[.]supabase[.]co/storage/v1/object/public/almacenamiento/archivos/[^/]+$')
+        && txt(request.resource.data.nombre, 1, 200)
+        && txt(request.resource.data.tipo, 1, 100)
+        && request.resource.data.tamano is int && request.resource.data.tamano <= 5242880
+        && request.resource.data.subidoPor == miUid()
+        && request.resource.data.creadoEn == request.time;
+      allow delete: if gestion();
+    }
+
+    match /avisos/{id} {
+      // Pendientes y rechazados: solo el autor y quienes revisan o supervisan.
+      allow read: if activo() && (resource.data.estado == 'aprobado' || resource.data.autorUid == miUid() || revisor());
+
+      allow create: if activo()
+        && avisoValido(request.resource.data, id)
+        && request.resource.data.autorUid == miUid()
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.motivoRechazo == null
+        && request.resource.data.revisadoPor == null
+        && request.resource.data.revisadoPorNombre == null
+        && request.resource.data.revisadoEn == null
+        && request.resource.data.creadoEn == request.time;
+
+      // Una sola decisión: solo se puede decidir mientras está pendiente.
+      allow update: if revisor()
+        && resource.data.estado == 'pendiente'
+        && soloCambia(['estado', 'motivoRechazo', 'revisadoPor', 'revisadoPorNombre', 'revisadoEn'])
+        && request.resource.data.estado in ['aprobado', 'rechazado']
+        && request.resource.data.revisadoPor == miUid()
+        && txt(request.resource.data.revisadoPorNombre, 0, 141)
+        && request.resource.data.revisadoEn == request.time
+        && (request.resource.data.estado == 'rechazado'
+              ? txt(request.resource.data.motivoRechazo, 1, 300)
+              : request.resource.data.motivoRechazo == null);
+
+      // El autor retira el suyo; el administrador retira publicados; el superadministrador supervisa.
+      allow delete: if activo() && (
+        resource.data.autorUid == miUid()
+        || (gestion() && resource.data.estado == 'aprobado')
+        || esSuper());
+    }
+
+    // ---------- Comunicados oficiales ----------
+    function comunicadoValido(d) {
+      return d.tipo in ['asamblea', 'faena', 'reunion', 'invitacion', 'otro']
+        && txt(d.titulo, 1, 90) && palabras(d.titulo) <= 9
+        && d.fecha is string && d.fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.hora is string && d.hora.matches('^[0-9]{2}:[0-9]{2}$')
+        && txt(d.lugar, 1, 120)
+        && txt(d.descripcion, 1, 600);
+    }
+
+    match /comunicados/{id} {
+      allow read: if activo();
+      allow create: if revisor()
+        && request.resource.data.keys().hasOnly(['tipo', 'titulo', 'fecha', 'hora', 'lugar', 'descripcion', 'autorUid', 'autorNombre', 'autorCargo', 'creadoEn', 'actualizadoEn'])
+        && comunicadoValido(request.resource.data)
+        && request.resource.data.autorUid == miUid()
+        && txt(request.resource.data.autorNombre, 0, 141)
+        && txt(request.resource.data.autorCargo, 0, 40)
+        && request.resource.data.creadoEn == request.time
+        && request.resource.data.actualizadoEn == request.time;
+      allow update: if revisor() && resource.data.autorUid == miUid()
+        && soloCambia(['tipo', 'titulo', 'fecha', 'hora', 'lugar', 'descripcion', 'actualizadoEn'])
+        && comunicadoValido(request.resource.data)
+        && request.resource.data.actualizadoEn == request.time;
+      allow delete: if (revisor() && resource.data.autorUid == miUid()) || esSuper();
+    }
+
+    // Una notificación por comunicado (mismo id): un reintento no la duplica.
+    match /notificaciones/{id} {
+      allow read: if activo();
+      allow create: if revisor()
+        && request.resource.data.keys().hasOnly(['comunicadoId', 'titulo', 'tipo', 'fecha', 'hora', 'autorUid', 'creadoEn'])
+        && request.resource.data.comunicadoId == id
+        && request.resource.data.autorUid == miUid()
+        && getAfter(comunicadoRef(id)).data.autorUid == miUid()
+        && request.resource.data.creadoEn == request.time;
+      allow update: if revisor() && resource.data.autorUid == miUid() && soloCambia(['titulo', 'tipo', 'fecha', 'hora']);
+      allow delete: if (revisor() && resource.data.autorUid == miUid()) || esSuper();
+    }
+
+    // Tokens push por equipo. Solo los lee la función de confianza.
+    match /dispositivos/{token} {
+      allow create, update: if sesion()
+        && request.resource.data.keys().hasOnly(['uid', 'actualizadoEn'])
+        && request.resource.data.uid == miUid()
+        && request.resource.data.actualizadoEn == request.time;
+      allow delete: if sesion() && resource.data.uid == miUid();
+      allow read: if false;
+    }
+  }
+}
